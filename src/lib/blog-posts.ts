@@ -53,6 +53,70 @@ export function isExcludedBlogSlug(slug: string) {
 }
 
 export const posts: BlogPost[] = [
+  {
+    slug: "ntag424-dna-vs-ntag213-215-216",
+    cat: "NFC Engineering",
+    date: "2026-11-23",
+    title: "NTAG 424 DNA vs NTAG 213, 215 & 216: Memory, Security and Packaging",
+    excerpt: "Compare NFC Forum tag types, usable memory, secure authentication and packaging requirements to select the right NFC chip for your product.",
+    readMinutes: 6,
+    body: [
+      {
+        paragraphs: [
+          "NTAG 213, 215 and 216 are practical choices when a product label needs to open a URL or deliver an NDEF record. NTAG 424 DNA is a different class of device: with Secure Dynamic Messaging (SDM) configured, a backend can authenticate cryptographic data generated when the tag is read.",
+          "A customer may see the same tap-to-open-webpage experience with either family. The important difference is what your backend can establish about the scan, and how you provision and protect the tags before they leave the factory."
+        ]
+      },
+      {
+        heading: "Chip comparison: NFC type and available memory",
+        paragraphs: [
+          "NTAG 213: NFC Forum Type 2; 144 bytes of user memory. Suitable for short links, product instructions and basic landing pages.",
+          "NTAG 215: NFC Forum Type 2; 504 bytes of user memory. Useful when an application requires more NDEF storage.",
+          "NTAG 216: NFC Forum Type 2; 888 bytes of user memory. A fit for longer records and larger NDEF payloads.",
+          "NTAG 424 DNA: NFC Forum Type 4; file-based memory architecture with a configurable NDEF file (commonly 256 bytes). Its primary differentiator here is AES-based SDM, not simply NDEF capacity.",
+          "These figures are not interchangeable measures of total chip memory. NDEF encoding, URI prefixes and record overhead affect how much application content fits. Measure the exact payload before choosing a chip."
+        ]
+      },
+      {
+        heading: "A link is not proof of authenticity",
+        paragraphs: [
+          "For a basic product information page, NTAG 213 is often sufficient. You can assign a different URL to each item and record visits, but a copied URL may still load the same page. A unique URL alone does not prove that the physical tag was scanned.",
+          "NTAG 424 DNA can mirror dynamic data into a URL through SDM. A verification server checks the cryptographic message authentication code with the appropriate key and may apply counter and replay policies. A secure result depends on correct issuance, key management, URL configuration and backend verification—not just on buying the chip.",
+          "Authentication of a genuine tag is not the same as proof that a label has remained attached to its original product. For high-value packaging, combine the secure chip with appropriate destructible materials, antenna placement or the separate NTAG 424 DNA TagTamper variant."
+        ]
+      },
+      {
+        heading: "Choose the chip around the application",
+        items: [
+          "Short HTTPS link or simple instructions: start by testing NTAG 213.",
+          "Larger NDEF payload: compare NTAG 215 and 216 using the encoded record size.",
+          "Server-verified product identity: evaluate NTAG 424 DNA, SDM configuration, issuance keys and a verification API together.",
+          "Tamper evidence: assess NTAG 424 DNA TagTamper and the physical label construction as a complete packaging design.",
+          "Metal, foil, liquid or curved packaging: test antenna design, isolation layers and read distance with the actual phone and product."
+        ]
+      },
+      {
+        heading: "What NFCTEC can supply for a pilot",
+        paragraphs: [
+          "We manufacture custom NFC labels, inlays and smart cards and support NTAG 424 DNA personalization, SDM configuration and server-side verification integration. A useful pilot validates both the physical read performance and the full issuance-to-verification flow.",
+          "For a quotation, share the intended chip, packaging material, label dimensions, print artwork, quantity and whether you need key provisioning or an authentication service."
+        ],
+        links: [
+          { label: "NTAG 424 DNA tags and personalization", href: "/en/products/ntag424-dna" },
+          { label: "NTAG 213 / 215 / 216 products", href: "/en/products/ntag213-215-216" },
+          { label: "Custom NFC labels and smart cards", href: "/en/products/nfc-labels-and-cards" },
+          { label: "Discuss your NFC project", href: "/en/inquiry" }
+        ]
+      },
+      {
+        heading: "Technical references",
+        links: [
+          { label: "NXP NTAG 213 / 215 / 216 data sheet", href: "https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf" },
+          { label: "NXP NTAG 424 DNA product information", href: "https://www.nxp.com/products/NTAG424DNA" }
+        ]
+      }
+    ]
+  },
   ...engineeringNotes,
   {
     slug: "ntag424-dna-platform-provisioning-client-download",
