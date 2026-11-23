@@ -54,6 +54,99 @@ export function isExcludedBlogSlug(slug: string) {
 
 export const posts: BlogPost[] = [
   {
+    slug: "ntag424-dna-vs-mifare-desfire-ev1-ev2-ev3",
+    cat: "NFC Engineering",
+    date: "2026-11-23",
+    title: "NTAG 424 DNA vs MIFARE DESFire EV1, EV2 & EV3: Which NFC Chip Fits?",
+    excerpt: "Compare NTAG 424 DNA and MIFARE DESFire EV1, EV2 and EV3 by architecture, AES security, phone compatibility, issuance and total project cost.",
+    readMinutes: 8,
+    body: [
+      {
+        paragraphs: [
+          "Choose NTAG 424 DNA when a customer needs to tap product packaging with an NFC phone and your website must verify cryptographic scan data. Choose MIFARE DESFire when a managed credential must store protected application data and interact with readers for access, transit or ticketing. DESFire EV3 also offers Secure Unique NFC Message (SUN) functionality for supported tap-to-web deployments.",
+          "Both product families use 13.56 MHz contactless technology, but the air interface alone does not make their application profiles interchangeable. Start with the workflow and the reader or phone you need to support."
+        ]
+      },
+      {
+        heading: "Technical comparison: architecture and deployment",
+        paragraphs: [
+          "NTAG 424 DNA — NFC Forum Type 4 tag with a file-based architecture and a 256-byte NDEF file in the standard configuration. AES-128 and Secure Dynamic Messaging (SDM) support authenticated URL data for product verification.",
+          "MIFARE DESFire EV1 — multi-application contactless smart-card IC with protected files, including AES and legacy DES/3DES authentication options. It remains relevant where installed readers and issuers support its card profile.",
+          "MIFARE DESFire EV2 — multi-application architecture with features such as multiple key sets, Transaction MAC and proximity checking for supported managed credential systems.",
+          "MIFARE DESFire EV3 — newer managed-credential features, including Transaction Timer and Secure Unique NFC Message (SUN). SUN can enable a dynamic web-facing message when properly configured and verified.",
+          "DESFire memory options vary by generation and exact part number; size applications, files and keys together. For NTAG 424 DNA, calculate the actual encoded NDEF URL length, including dynamic fields and record overhead."
+        ]
+      },
+      {
+        heading: "What can each chip authenticate?",
+        paragraphs: [
+          "For NTAG 424 DNA, an issuer configures SDM and provisions AES keys. A backend validates the cryptographic message authentication code (CMAC) associated with the read and may enforce read-counter or replay policies. That establishes something about the provisioned tag and its scan data; it does not automatically prove the tag is still attached to the original product.",
+          "DESFire EV1 can authenticate applications and protect files using supported cryptographic modes. An EV1 system using AES should not be evaluated as though it uses the same security configuration as a legacy DES deployment.",
+          "DESFire EV2 adds tools for more complex credential operations, including key-set management and Transaction MAC. These capabilities matter only when the issuer, application and readers implement them.",
+          "DESFire EV3 supports Transaction Timer and SUN, but a public phone tap and a managed reader transaction are separate workflows. Verify the NDEF setup, phone behavior, backend SUN validation and installed reader compatibility before committing to a design.",
+          "For any chip, secure key storage, personalization, issuance logs, credential lifecycle and backend decisions are essential parts of the security model."
+        ]
+      },
+      {
+        heading: "Phone compatibility and migration",
+        paragraphs: [
+          "A phone can generally open a properly configured public NDEF URL on supported NFC tags. Reading protected DESFire application files requires compatible software, a defined application profile and appropriate credentials; a phone's generic tag-reading behavior is not enough.",
+          "An EV1-to-EV2 or EV3 upgrade should begin with the installed reader model, firmware, authentication mode and card issuance software. Test representative cards on every reader type before ordering a production batch."
+        ]
+      },
+      {
+        heading: "Compare total project cost, not chip price alone",
+        items: [
+          "Finished form factor: inlay or label versus printed PVC card, wristband or fob; include antenna, substrate, adhesive, printing and quantity.",
+          "Secure issuance: key provisioning, file configuration, application setup, serialization, UID or product association and quality testing.",
+          "Infrastructure: reader and firmware compatibility, verification API, backend integration and any deployment changes.",
+          "Operations: card replacement, credential lifecycle, authentication hosting and technical support."
+        ],
+        paragraphs: [
+          "A DESFire card may be the most economical option for an installed access system that already supports its profile. For consumer packaging, NTAG 424 DNA often provides a straightforward route to phone-based verification without a dedicated consumer reader. Without matched specifications and supplier quotes, ranking chip families by unit price would be misleading."
+        ]
+      },
+      {
+        heading: "Which should you evaluate first?",
+        items: [
+          "Consumer product authentication: start with NTAG 424 DNA, an SDM verifier and the final printed package.",
+          "Replacement access badges: match the existing DESFire generation, key configuration and reader software first.",
+          "Ticketing or multi-application credentials: compare DESFire EV2 and EV3 features against your issuer and reader requirements.",
+          "Managed access plus public phone verification: evaluate DESFire EV3 SUN and both the reader-based and web-based workflows."
+        ]
+      },
+      {
+        heading: "Frequently asked questions",
+        level: 2,
+        paragraphs: [
+          "Is DESFire EV3 more secure than NTAG 424 DNA? There is no universal ranking. EV3 offers controls for managed credential transactions, while NTAG 424 DNA targets authenticated tag-to-web messages. Evaluate the configuration against the threat model.",
+          "Can DESFire EV3 authenticate products? Yes, its SUN feature can support dynamic messages, provided the issuer and verification backend implement the required provisioning and validation.",
+          "Can EV3 replace EV1 without changes? Not necessarily. Confirm reader firmware, application profile, authentication settings and issuance compatibility, then run a pilot."
+        ]
+      },
+      {
+        heading: "NFCTEC manufacturing and integration",
+        paragraphs: [
+          "NFCTEC supplies custom NFC labels, inlays, printed smart cards and related form factors, with secure personalization and verification integration for suitable projects. Tell us your chip generation, form factor, quantity, reader environment and key or application requirements to plan a pilot.",
+          "For product verification, test on the real package, including metal, foil or liquid proximity. For access cards, validate reader compatibility and issuance before volume production."
+        ],
+        links: [
+          { label: "NTAG 424 DNA products", href: "/en/products/ntag424-dna" },
+          { label: "MIFARE DESFire EV2 / EV3 products", href: "/en/products/mifare-desfire-ev3" },
+          { label: "Secure issuance and verification platform", href: "/en/cloud-services/platform" },
+          { label: "Request a custom quote", href: "/en/inquiry" }
+        ]
+      },
+      {
+        heading: "Manufacturer references",
+        links: [
+          { label: "NXP NTAG 424 DNA product overview", href: "https://www.nxp.com/products/NTAG424DNA" },
+          { label: "NXP MIFARE DESFire family overview", href: "https://www.nxp.com/products/rfid-nfc/mifare-hf/mifare-desfire:MC_53450" }
+        ]
+      }
+    ]
+  },
+  {
     slug: "ntag424-dna-vs-ntag213-215-216",
     cat: "NFC Engineering",
     date: "2026-11-23",
