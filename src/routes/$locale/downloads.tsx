@@ -119,10 +119,10 @@ function Downloads() {
         }
       />
 
-      <PageSection spacing="main" className="!pt-0">
+      <PageSection spacing="main">
         <div className="space-y-8">
           <div className="rounded-2xl border border-border bg-card-gradient overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-7 py-5 border-b border-border">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-4 sm:px-6 py-5 border-b border-border">
               <div>
                 <h2 className="font-display text-lg font-semibold">{tr("dl.platformPdf.title")}</h2>
                 <p className="text-sm text-muted-foreground mt-1">{tr("dl.platformPdf.desc")}</p>
@@ -131,19 +131,19 @@ function Downloads() {
                 href={PLATFORM_OVERVIEW_PDF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-2 rounded-full border border-border-strong px-4 py-2 text-xs text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 min-h-11 justify-center rounded-lg border border-border-strong px-4 py-2 text-sm text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <Download size={14} /> PDF
               </a>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-7 py-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-4 sm:px-6 py-5">
               <div>
                 <h2 className="font-display text-lg font-semibold">{tr("dl.profile.title")}</h2>
                 <p className="text-sm text-muted-foreground mt-1">{tr("dl.profile.desc")}</p>
               </div>
               <a
                 href="/NFCTEC-Company-Profile.pdf"
-                className="shrink-0 inline-flex items-center gap-2 rounded-full border border-border-strong px-4 py-2 text-xs text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 min-h-11 justify-center rounded-lg border border-border-strong px-4 py-2 text-sm text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <Download size={14} /> {tr("dl.download")}
               </a>
@@ -151,7 +151,7 @@ function Downloads() {
           </div>
           <MobileAppStoreComingSoon locale={locale as Locale} />
           {groups.length === 0 ? (
-            <div className="rounded-2xl border border-border bg-card-gradient p-12 lg:p-16 text-center">
+            <div className="rounded-2xl border border-border bg-card-gradient p-6 sm:p-10 text-center">
               <FileArchive size={40} className="mx-auto text-muted-foreground mb-6" />
               <p className="text-muted-foreground max-w-md mx-auto leading-relaxed">{tr("dl.emptyPage")}</p>
               <Link
@@ -168,7 +168,7 @@ function Downloads() {
               const macGroup = isMacDownloadGroup(g.name);
               return (
                 <div key={g.id} className="rounded-2xl border border-border bg-card-gradient overflow-hidden">
-                  <div className="flex items-center gap-3 px-7 py-5 border-b border-border bg-background/30">
+                  <div className="flex items-center gap-3 px-4 sm:px-6 py-5 border-b border-border bg-background/30">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/30 grid place-items-center">
                       <Icon size={18} className="text-primary" />
                     </div>
@@ -182,7 +182,7 @@ function Downloads() {
                   {macGroup ? <DownloadMacOsNotice /> : null}
                   <ul className="divide-y divide-border">
                     {g.items.length === 0 ? (
-                      <li className="px-7 py-6 text-sm text-muted-foreground">{tr("dl.groupEmpty")}</li>
+                      <li className="px-4 sm:px-6 py-6 text-sm text-muted-foreground">{tr("dl.groupEmpty")}</li>
                     ) : (
                       g.items.map((it) => {
                         const kind = fileKind(it.fileUrl, it.name);
@@ -193,15 +193,15 @@ function Downloads() {
                         return (
                           <li
                             key={it.id}
-                            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-7 py-4 hover:bg-surface-elevated/40 transition-colors"
+                            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-4 sm:px-6 py-4 hover:bg-surface-elevated/40 transition-colors"
                           >
                             <div className="flex items-start gap-4 min-w-0">
-                              <span className="shrink-0 rounded-md border border-border bg-surface/60 px-2 py-1 text-[10px] font-semibold text-primary">
+                              <span className="shrink-0 rounded-md border border-border bg-surface/60 px-2 py-1 text-xs font-semibold text-primary">
                                 {kind}
                               </span>
                               <div className="min-w-0">
-                                <div className="text-sm font-medium">{it.name}</div>
-                                {meta && <div className="text-xs text-muted-foreground mt-1">{meta}</div>}
+                                <div className="text-sm font-semibold [overflow-wrap:anywhere]">{it.name}</div>
+                                {meta && <div className="text-xs text-muted-foreground mt-1 [overflow-wrap:anywhere]">{meta}</div>}
                               </div>
                             </div>
                             {it.fileUrl ? (
@@ -209,7 +209,7 @@ function Downloads() {
                                 <a
                                   href={getDownloadTrackUrl(it.id, locale as Locale)}
                                   title={macItem || macGroup ? tr("dl.macosNotice.short") : undefined}
-                                  className="inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-4 py-2 text-xs text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                                  className="inline-flex items-center justify-center gap-2 min-h-11 rounded-lg border border-border-strong px-4 py-2 text-sm text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
                                 >
                                   <Download size={14} /> {tr("dl.download")}
                                 </a>

@@ -127,7 +127,7 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="overflow-hidden bg-gradient-to-b from-background via-[#faf9ff] to-[#edf2ff] dark:via-background pt-24 dark:to-surface sm:pt-28 lg:pt-32">
+      <section className="overflow-hidden bg-gradient-to-b from-background via-[#faf9ff] to-[#edf2ff] dark:via-background pt-12 dark:to-surface sm:pt-16 lg:pt-20">
         <div className="mx-auto max-w-7xl px-5 text-center">
           <div className="mx-auto max-w-5xl">
             <div>
@@ -135,7 +135,7 @@ function Home() {
                 {locale === "zh" ? "智能卡、NFC 标签与系统解决方案" : "Smart Cards, NFC Tags & Systems"}
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {locale === "zh" ? "我们生产智能卡和 NFC 标签，按需开发读写器、嵌入式硬件及软件系统，并与您的现有平台集成。" : "We manufacture smart cards and NFC tags. Our engineers build custom readers, embedded hardware and software that work with your existing systems."}
+                {locale === "zh" ? "我们生产智能卡和 NFC 标签，按需开发读写器、嵌入式硬件及软件系统，并与您的现有平台集成。" : "We manufacture cards and tags, develop custom readers and embedded hardware, and integrate software with your systems."}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 {heroPrimary && (
@@ -275,11 +275,11 @@ function Home() {
 
       {/* Buyer FAQ: visible answers match structured data and preserve existing pages. */}
       <section className="py-10 lg:py-14 bg-surface">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-8">
-            <h2 className="mt-3 font-display text-3xl font-semibold">{locale === "zh" ? "采购常见问题" : "Buyer FAQs"}</h2>
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 md:grid md:grid-cols-[1fr_2fr] md:grid-rows-[auto_1fr] md:gap-x-10">
+          <div className="mb-5">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold">{locale === "zh" ? "采购常见问题" : "Buyer FAQs"}</h2>
           </div>
-          <div className="divide-y divide-border border-y border-border">
+          <div className="divide-y divide-border border-y border-border md:row-span-2">
             {procurementFaq[locale === "zh" ? "zh" : "en"].map((item) => (
               <details key={item.q} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-display text-base font-semibold hover:text-primary [&::-webkit-details-marker]:hidden">
@@ -291,7 +291,7 @@ function Home() {
             ))}
           </div>
           {modules.contact && (
-            <div className="mt-8">
+            <div className="mt-8 md:mt-0 md:self-start">
               <Link to="/$locale/inquiry" params={{ locale }} className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90">
                 {locale === "zh" ? "提交定制需求" : "Request a Custom Quote"} <ArrowRight size={16} />
               </Link>

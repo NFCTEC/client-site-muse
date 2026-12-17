@@ -89,7 +89,7 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
       <section className="pt-6 pb-4">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <nav aria-label={t("Breadcrumb", "面包屑")} className="text-sm text-muted-foreground">
-            <ol className="flex flex-wrap items-center gap-2">
+            <ol className="flex flex-wrap items-center gap-2 [overflow-wrap:anywhere]">
               <li>
                 <Link to="/$locale" params={{ locale }} className="hover:text-primary transition-colors">
                   {t("Home", "首页")}
@@ -108,7 +108,7 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
         </div>
       </section>
 
-      <section className="pb-16 lg:pb-24">
+      <section className="pb-10 lg:pb-16">
         <div className={`mx-auto max-w-7xl px-6 lg:px-10 grid gap-7 lg:gap-14 items-start ${images.length ? "lg:grid-cols-2" : ""}`}>
           {images.length > 0 && (
             <div className={`grid gap-3 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
@@ -215,11 +215,11 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
       </section>
 
       {product.features.length > 0 && (
-        <section className="py-16 lg:py-24 border-t border-border">
+        <section className="py-10 lg:py-16 border-t border-border">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <p className="section-label mb-3">{t("KEY FEATURES", "核心特性")}</p>
-            <h2 className="font-display text-3xl lg:text-4xl tracking-tight">{tr("product.features.title")}</h2>
-            <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <h2 className="font-display text-2xl sm:text-3xl tracking-tight">{tr("product.features.title")}</h2>
+            <div className="mt-7 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {product.features.map((f) => {
                 const Icon = getIcon(f.icon);
                 return (
@@ -238,12 +238,12 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
       )}
 
       {(product.specs.length > 0 || product.useCases.length > 0) && (
-        <section className="py-16 lg:py-24 border-t border-border">
+        <section className="py-10 lg:py-16 border-t border-border">
           <div className={`mx-auto max-w-7xl px-6 lg:px-10 grid gap-10 lg:gap-14 ${product.specs.length && product.useCases.length ? "lg:grid-cols-2" : ""}`}>
             {product.specs.length > 0 && (
               <div>
                 <p className="text-xs font-mono text-primary mb-3">{t("SPECIFICATIONS", "规格参数")}</p>
-                <h2 className="font-display text-3xl tracking-tight mb-8">{t("Technical specs", "技术规格")}</h2>
+                <h2 className="font-display text-2xl sm:text-3xl tracking-tight mb-6">{t("Technical specs", "技术规格")}</h2>
                 <dl className="divide-y divide-border border border-border rounded-2xl overflow-hidden bg-surface/40">
                   {product.specs.map(({ key, value }) => (
                     <div key={key} className="grid sm:grid-cols-5 gap-1 sm:gap-4 px-4 py-3 text-sm [overflow-wrap:anywhere] even:bg-surface">
@@ -258,7 +258,7 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
             {product.useCases.length > 0 && (
               <div>
                 <p className="text-xs font-mono text-primary mb-3">{t("WHERE IT'S USED", "适用场景")}</p>
-                <h2 className="font-display text-3xl tracking-tight mb-8">{t("Use cases", "典型用途")}</h2>
+                <h2 className="font-display text-2xl sm:text-3xl tracking-tight mb-6">{t("Use cases", "典型用途")}</h2>
                 <ul className="space-y-4">
                   {product.useCases.map((u, i) => (
                     <li key={u} className="flex gap-4 rounded-xl border border-border bg-surface/40 p-5">
@@ -276,9 +276,9 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
       )}
 
       {faqs.length > 0 && (
-        <section className="py-16 lg:py-24 border-t border-border">
+        <section className="py-10 lg:py-16 border-t border-border">
           <div className="mx-auto max-w-3xl px-6 lg:px-10">
-            <h2 className="font-display text-3xl tracking-tight mb-8">
+            <h2 className="font-display text-2xl sm:text-3xl tracking-tight mb-6">
               {t("Questions", "常见问题")}
             </h2>
             <dl className="space-y-6">
@@ -301,9 +301,9 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
         </section>
       )}
 
-      <section className="py-20 lg:py-28 border-t border-border">
+      <section className="py-12 lg:py-16 border-t border-border">
         <div className="mx-auto max-w-4xl px-6 lg:px-10 text-center">
-          <h2 className="font-display text-3xl lg:text-4xl tracking-tight text-balance">
+          <h2 className="font-display text-2xl sm:text-3xl tracking-tight text-balance">
             {t("Need a Custom Version of This Product?", "需要定制这款产品？")}
           </h2>
           <div className="mt-8 flex justify-center gap-3 flex-wrap">

@@ -75,7 +75,7 @@ function ProductGrid({ items, locale }: { items: CmsProduct[]; locale: string })
     return <p className="text-muted-foreground">{tr("ppage.empty")}</p>;
   }
   return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {items.map((p) => {
         const Icon = getIcon(p.icon);
         const ctaTo = p.hasDetailPage
@@ -104,7 +104,7 @@ function ProductGrid({ items, locale }: { items: CmsProduct[]; locale: string })
               </div>
             )}
             <h3 className="font-display text-lg font-semibold mb-2">{p.name}</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-6">{p.description}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-5 [overflow-wrap:anywhere]">{p.description}</p>
             <Link
               {...ctaTo}
               className={p.hasDetailPage ? "inline-flex items-center gap-2 text-sm font-semibold text-primary after:absolute after:inset-0" : "text-sm text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all"}
@@ -127,7 +127,7 @@ function Products() {
     <>
       <PageHero eyebrow={tr("nav.products")} title={tr("ppage.title")} subtitle={tr("ppage.sub")} />
 
-      <section className="border-b border-border bg-surface/30 py-8">
+      <section className="border-b border-border bg-surface/30 py-6">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <h2 className="font-display text-xl font-semibold">
             {locale === "zh" ? "按采购需求浏览" : "Find the Right NFC Product"}
@@ -137,7 +137,7 @@ function Products() {
               ? "浏览 NFC 标签、智能卡及安全个人化产品。批量采购、OEM/ODM 印刷与定制编码可直接咨询。"
               : "Explore NFC labels, smart cards and secure personalization products. Ask us about bulk manufacturing, OEM/ODM printing and custom encoding."}
           </p>
-          <nav aria-label={locale === "zh" ? "产品分类快捷导航" : "Product category shortcuts"} className="mt-5 flex flex-wrap gap-3">
+          <nav aria-label={locale === "zh" ? "产品分类快捷导航" : "Product category shortcuts"} className="mt-4 flex flex-wrap gap-3">
             <a href="#hardware" className="rounded-md border border-border bg-background px-5 py-2.5 text-sm font-medium hover:border-primary hover:text-primary transition-colors">
               {locale === "zh" ? "NFC 标签与智能卡" : "NFC Tags & Smart Cards"}
             </a>

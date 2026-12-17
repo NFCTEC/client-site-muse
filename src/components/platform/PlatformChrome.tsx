@@ -124,7 +124,7 @@ export function PlatformFrame({
               )}
             </ol>
           </nav>
-          <nav aria-label={zh ? "平台页面" : "Platform"} className="flex gap-2 overflow-x-auto pb-1">
+          <nav aria-label={zh ? "平台页面" : "Platform"} className="flex flex-wrap gap-1.5">
             {PLATFORM_PAGES.map((item) => {
               const active = item.id === page;
               return (
@@ -133,10 +133,10 @@ export function PlatformFrame({
                   to={platformRoute(item.id)}
                   params={{ locale }}
                   aria-current={active ? "page" : undefined}
-                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium border transition-colors ${
+                  className={`inline-flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-medium border transition-colors ${
                     active
-                      ? "border-primary bg-primary/10 text-foreground"
-                      : "border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-transparent text-muted-foreground hover:bg-surface hover:text-foreground"
                   }`}
                 >
                   {tx(locale, item.nav)}
@@ -149,7 +149,7 @@ export function PlatformFrame({
       {children}
       <PageSection spacing="tight">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="font-display text-3xl lg:text-4xl tracking-tight text-balance">
+          <h2 className="font-display text-2xl sm:text-3xl tracking-tight text-balance">
             {conversionFooter
               ? zh
                 ? "准备保护你的 NFC 产品了吗？"
