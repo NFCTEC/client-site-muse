@@ -40,6 +40,7 @@ const stats = [
 
 function About() {
   const { tr } = useI18n();
+  const zh = Route.useParams().locale === "zh";
 
   return (
     <>
@@ -58,6 +59,27 @@ function About() {
           </div>
         }
       />
+
+      <PageSection spacing="band">
+        <h2 className="font-display text-3xl font-semibold tracking-tight">
+          {zh ? "智能卡生产与交付" : "Smart Card Manufacturing & Delivery"}
+        </h2>
+        <div className="mt-7 grid gap-6 md:grid-cols-3">
+          {[
+            { src: "/images/card-lamination.webp", title: zh ? "卡片层压" : "Card Lamination", detail: zh ? "将印刷层、芯片天线层和保护膜压合成卡。" : "Printed sheets, antenna inlays and protective overlays are bonded into a single card body." },
+            { src: "/images/finished-cards.webp", title: zh ? "成品确认" : "Sample Review", detail: zh ? "在量产前，用成品样卡确认印刷效果和读卡器兼容性。" : "Review the print finish and test a finished sample with your reader before volume production." },
+            { src: "/images/packaging-process.webp", title: zh ? "包装与交付" : "Packing & Dispatch", detail: zh ? "如需按批次分装或使用指定箱唛，请在确认订单时提供要求。" : "Include batch sizes, packing instructions and carton markings when you confirm your order." },
+          ].map((item) => (
+            <figure key={item.src}>
+              <img src={item.src} alt="" width={500} height={250} loading="lazy" decoding="async" className="aspect-[2/1] w-full rounded-xl object-cover" />
+              <figcaption className="mt-4">
+                <h3 className="font-display text-lg font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </PageSection>
 
       <PageSection tone="muted" spacing="main">
         <div className="grid md:grid-cols-2 gap-5">
