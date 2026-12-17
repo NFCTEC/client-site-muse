@@ -45,6 +45,15 @@ export const Route = createFileRoute("/$locale/solutions/")({
   component: SolutionsIndex,
 });
 
+const applicationBanners: Partial<Record<string, string>> = {
+  access: "/images/application-access-control.webp",
+  health: "/images/application-healthcare.webp",
+  iot: "/images/application-industrial-iot.webp",
+  banking: "/images/application-payment-banking.webp",
+  brand: "/images/application-product-authentication.webp",
+  transit: "/images/application-transit-ticketing.webp",
+};
+
 const iconBySlug: Record<string, keyof typeof LucideIcons> = {
   banking: "Wallet",
   transit: "Train",
@@ -75,6 +84,7 @@ function SolutionsIndex() {
       <PageSection spacing="main">
         <div className="grid md:grid-cols-2 gap-5">
           {solutions.map((ind: CmsSolution) => {
+            const banner = applicationBanners[ind.slug];
             const iconName = iconBySlug[ind.slug] ?? "Boxes";
             const Icon = (LucideIcons as unknown as Record<string, LucideIcon>)[iconName] ?? LucideIcons.Boxes;
             return (
@@ -82,21 +92,28 @@ function SolutionsIndex() {
                 key={ind.slug}
                 to="/$locale/solutions/$slug"
                 params={{ locale, slug: ind.slug }}
-                className="group flex flex-col rounded-xl border border-border bg-card overflow-hidden min-h-[20rem] hover:border-primary/40 transition-colors"
+                className="group flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary transition-shadow"
               >
-                <SolutionVisual slug={ind.slug} src={ind.heroImage} alt={`${ind.name} — NFC solution`} icon={ind.icon} />
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 shrink-0 rounded-xl bg-primary/10 border border-primary/30 grid place-items-center">
+                {banner ? (
+                  <div className="aspect-[3/1] overflow-hidden bg-surface">
+                    <img src={banner} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105" />
+                  </div>
+                ) : (
+                  <SolutionVisual slug={ind.slug} src={ind.heroImage} alt={ind.name} icon={ind.icon} className="aspect-[3/1]" />
+                )}
+                <div className="p-5 sm:p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 grid place-items-center">
                       <Icon size={20} className="text-primary" />
                     </div>
                     <div>
                       <h2 className="font-display text-xl lg:text-2xl tracking-tight">{ind.name}</h2>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{ind.tagline}</p>
+
                     </div>
                   </div>
+                  <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{ind.tagline}</p>
                   {ind.capabilities.length > 0 && (
-                    <ul className="mt-6 space-y-2">
+                    <ul className="mt-4 space-y-2 border-t border-border pt-4">
                       {ind.capabilities.slice(0, 3).map((c) => (
                         <li key={c.title} className="flex items-center gap-2 text-sm text-muted-foreground">
                           <span className="w-1 h-1 shrink-0 rounded-full bg-primary" />
