@@ -25,7 +25,7 @@ export function SolutionDetailPage({
 
   return (
     <>
-      <section className="relative pt-24 lg:pt-32 pb-14 border-b border-border">
+      <section className="relative pt-20 lg:pt-28 pb-10 lg:pb-14 border-b border-border bg-gradient-to-br from-background to-primary/5">
         
         <div className="relative mx-auto max-w-6xl px-6 lg:px-10">
           <Link
@@ -36,17 +36,17 @@ export function SolutionDetailPage({
             <ArrowLeft size={14} /> {zh ? "全部行业方案" : "All solutions"}
           </Link>
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-7 flex items-start gap-6">
+            <div className="lg:col-span-7 flex items-start gap-4">
               <div className="hidden sm:grid w-14 h-14 rounded-2xl bg-primary/10 border border-primary/30 place-items-center shrink-0">
                 <Icon size={26} className="text-primary" />
               </div>
               <div className="flex-1">
-                <h1 className="font-display text-4xl lg:text-5xl tracking-tight text-balance">{solution.headline || solution.name}</h1>
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-balance [overflow-wrap:anywhere]">{solution.headline || solution.name}</h1>
                 <p className="mt-4 text-base lg:text-lg text-muted-foreground leading-relaxed">{solution.tagline}</p>
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative rounded-xl overflow-hidden border border-border bg-surface">
+              <div className="relative rounded-2xl overflow-hidden border border-border bg-surface shadow-md">
                 <SolutionVisual slug={solution.slug} src={hero} alt={`${solution.name} NFC solution`} icon={solution.icon} />
               </div>
             </div>
@@ -60,7 +60,7 @@ export function SolutionDetailPage({
             <div className="text-xs font-mono text-primary uppercase tracking-widest">{zh ? "概述" : "Overview"}</div>
           </div>
           <div className="lg:col-span-9">
-            <p className="text-base lg:text-lg text-foreground/90 leading-relaxed max-w-3xl">{solution.intro}</p>
+            <p className="text-base lg:text-lg text-foreground/90 leading-relaxed max-w-3xl border-l-2 border-primary pl-5">{solution.intro}</p>
           </div>
         </div>
       </section>
