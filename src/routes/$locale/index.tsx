@@ -63,11 +63,11 @@ export const Route = createFileRoute("/$locale/")({
     const url = absLocaleUrl(locale, "/");
     const zh = locale === "zh";
     const title = zh
-      ? "NFCTEC｜NFC 标签与智能卡制造商 · 安全发行方案"
-      : "NFCTEC | Custom NFC Tag & Smart Card Manufacturer";
+      ? "NFCTEC｜智能卡与 NFC 标签制造商 · 软硬件开发与系统集成"
+      : "Smart Card & NFC Tag Manufacturer | Custom Systems | NFCTEC";
     const description = zh
-      ? "NFCTEC 提供 NFC 标签、智能卡、防拆防伪标签 OEM/ODM 定制制造，以及 NTAG424 DNA 安全个人化、密钥管理和在线验真解决方案。欢迎询价。"
-      : "Custom NFC tags, smart cards and tamper-evident security labels from NFCTEC. OEM/ODM manufacturing, NTAG424 DNA secure personalization, key management and authentication solutions. Request a quote.";
+      ? "NFCTEC 提供智能卡和 NFC 标签定制生产、读写器与嵌入式硬件开发、软件系统开发及集成，支持安全发行与在线验真。"
+      : "NFCTEC manufactures smart cards and NFC tags and develops custom readers, firmware, software and APIs for secure issuance, authentication and system integration.";
     const products = loaderData?.products ?? [];
     return {
       meta: socialMeta({ title, description, url, locale }),
@@ -127,18 +127,15 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="overflow-hidden bg-gradient-to-b from-background to-[#dae9f7] pt-24 dark:to-surface sm:pt-28 lg:pt-32">
+      <section className="overflow-hidden bg-gradient-to-b from-background via-[#faf9ff] to-[#edf2ff] dark:via-background pt-24 dark:to-surface sm:pt-28 lg:pt-32">
         <div className="mx-auto max-w-7xl px-5 text-center">
           <div className="mx-auto max-w-5xl">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                {locale === "zh" ? "深圳 · 智能卡与 NFC 标签制造商" : "OEM Manufacturer · Shenzhen, China"}
-              </p>
-              <h1 className="mt-4 text-balance font-display text-[clamp(2.125rem,5vw,4rem)] font-semibold leading-[1.08] tracking-[-0.04em]">
-                {locale === "zh" ? "定制智能卡与 NFC 标签" : "Custom Smart Cards & NFC Tags"}
+              <h1 className="text-balance font-display text-[clamp(2.125rem,5vw,4rem)] font-semibold leading-[1.08] tracking-[-0.04em]">
+                {locale === "zh" ? "智能卡、NFC 标签与系统解决方案" : "Smart Cards, NFC Tags & Systems"}
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {locale === "zh" ? "从样品到量产，提供定制印刷、安全编码与产品验真方案。" : "From samples to volume production, we print and encode cards and labels for access control, ticketing and product authentication."}
+                {locale === "zh" ? "我们生产智能卡和 NFC 标签，按需开发读写器、嵌入式硬件及软件系统，并与您的现有平台集成。" : "We manufacture smart cards and NFC tags. Our engineers build custom readers, embedded hardware and software that work with your existing systems."}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 {heroPrimary && (
@@ -252,7 +249,8 @@ function Home() {
         <section className="py-10 lg:py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <SectionHeader
-              title={locale === "zh" ? "行业方案" : "Industry Solutions"}
+              title={locale === "zh" ? "行业解决方案" : "Industry Solutions"}
+              sub={locale === "zh" ? "可单独开发硬件、固件或应用，也可交付包含设备、后台和 API 的完整系统。" : "Choose the components you need, from firmware and apps to complete systems with devices, backend services and APIs."}
               action={
                 <Link
                   to="/$locale/solutions"
