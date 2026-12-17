@@ -46,24 +46,24 @@
 
   /* Minimal B2B palette: neutral surfaces and one centrally managed brand accent. */
   --background: oklch(1 0 0);                    /* pure white */
-  --foreground: oklch(0.18 0.01 250);            /* near black w/ cool tint */
-  --surface: #F7F8FA;             /* #FAFBFC */
-  --surface-elevated: #F1F3F5;
+  --foreground: #201936;
+  --surface: #F7F8FD;
+  --surface-elevated: #F0F1FA;
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.01 250);
+  --card-foreground: #201936;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.01 250);
+  --popover-foreground: #201936;
 
-  --primary: #087EA4;                           /* single restrained NFCTEC accent */
-  --primary-hover: #066783;
+  --primary: #5143CE;                           /* single restrained NFCTEC accent */
+  --primary-hover: #392F9F;
   --primary-foreground: oklch(1 0 0);
 
   --secondary: oklch(0.96 0.008 250);
   --secondary-foreground: oklch(0.20 0.01 250);
 
-  --muted: #F7F8FA;
-  --muted-foreground: oklch(0.50 0.015 250);
+  --muted: #F7F8FD;
+  --muted-foreground: #605D73;
 
   --accent: color-mix(in srgb, var(--primary) 7%, white);
   --accent-foreground: var(--primary-hover);
@@ -71,14 +71,14 @@
   --destructive: oklch(0.62 0.22 27);
   --destructive-foreground: oklch(1 0 0);
 
-  --border: #E5E7EB;
-  --border-strong: #D1D5DB;
+  --border: #E5E5F1;
+  --border-strong: #CFD0E2;
   --input: oklch(0.94 0.005 250);
-  --ring: #087EA4;
+  --ring: #5143CE;
 
   --gradient-hero: none;
   --gradient-card: #FFFFFF;
-  --gradient-blue: #087EA4;
+  --gradient-blue: #5143CE;
   --shadow-sm: 0 1px 2px oklch(0.20 0.02 250 / 0.04);
   --shadow-md: 0 8px 24px -10px oklch(0.20 0.02 250 / 0.10);
   --shadow-lg: 0 24px 60px -20px oklch(0.20 0.02 250 / 0.14);
@@ -97,8 +97,8 @@
   --popover: oklch(0.22 0.02 260);
   --popover-foreground: oklch(0.96 0.005 250);
 
-  --primary: oklch(0.70 0.18 255);
-  --primary-hover: oklch(0.76 0.18 255);
+  --primary: #B3ACFF;
+  --primary-hover: #CEC9FF;
   --primary-foreground: oklch(0.15 0.02 260);
 
   --secondary: oklch(0.26 0.02 260);
@@ -116,9 +116,9 @@
   --border: oklch(0.30 0.015 260);
   --border-strong: oklch(0.40 0.02 260);
   --input: oklch(0.28 0.015 260);
-  --ring: oklch(0.70 0.18 255);
+  --ring: #B3ACFF;
 
-  --gradient-hero: radial-gradient(60% 50% at 50% 0%, oklch(0.70 0.18 255 / 0.18), transparent 70%);
+  --gradient-hero: radial-gradient(60% 50% at 50% 0%, rgb(143 132 255 / 0.18), transparent 70%);
   --gradient-card: linear-gradient(180deg, oklch(0.22 0.02 260), oklch(0.18 0.018 260));
   --gradient-blue: linear-gradient(135deg, oklch(0.70 0.18 250), oklch(0.65 0.20 285));
   --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3);
