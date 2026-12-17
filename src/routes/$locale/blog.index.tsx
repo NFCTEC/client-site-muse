@@ -54,29 +54,29 @@ function BlogIndex() {
     <>
       <PageHero eyebrow={tr("nav.blog")} title={tr("blog.title")} subtitle={tr("blog.sub")} />
 
-      <PageSection spacing="main" className="!pt-0">
+      <PageSection spacing="main">
         {posts.length === 0 ? (
           <p className="text-muted-foreground">{tr("blog.sub")}</p>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((p: BlogItem) => (
               <Link
                 key={p.slug}
                 to="/$locale/blog/$slug"
                 params={{ locale, slug: p.slug }}
-                className="card-glow card-equal rounded-2xl border border-border bg-card-gradient p-6 flex flex-col group"
+                className="group flex min-w-0 flex-col border-t border-border py-5 transition-colors hover:border-primary"
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="rounded-full bg-primary/10 border border-primary/20 px-2.5 py-1 text-[10px] text-primary">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span className="text-xs font-semibold tracking-wide text-primary">
                     {p.cat}
                   </span>
                   <span className="text-xs text-muted-foreground">{p.date}</span>
                 </div>
-                <h3 className="font-display text-lg font-semibold mb-3 leading-snug group-hover:text-primary transition-colors">
+                <h2 className="font-display text-xl [overflow-wrap:anywhere] font-semibold mb-3 leading-snug group-hover:text-primary transition-colors">
                   {p.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.excerpt}</p>
-                <span className="mt-6 inline-flex items-center gap-1 text-sm text-primary group-hover:gap-2 transition-all">
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{p.excerpt}</p>
+                <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm text-primary group-hover:gap-2 transition-all">
                   {tr("blog.read")} <ArrowRight size={14} />
                 </span>
               </Link>
