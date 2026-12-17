@@ -340,16 +340,17 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden section-hero bg-gradient-to-br from-background via-background to-primary/5">
+      <section className="relative overflow-hidden bg-gradient-to-br from-background via-surface to-primary/10 pt-24 pb-10 sm:pt-28 lg:pt-32 lg:pb-20">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full">
-          <div className="grid lg:grid-cols-2 gap-7 lg:gap-14 items-center">
+          <div className="grid lg:grid-cols-[0.94fr_1.06fr] gap-8 lg:gap-12 items-center">
             <div className="text-center lg:text-left">
-              <p className="section-label">{locale === "zh" ? "深圳 · OEM / ODM 定制生产" : "SHENZHEN, CHINA  ·  OEM / ODM"}</p>
+              <p className="inline-flex items-center gap-3 text-xs font-semibold tracking-widest text-primary before:h-0.5 before:w-8 before:bg-current">{locale === "zh" ? "深圳 · OEM / ODM 定制生产" : "SHENZHEN, CHINA  ·  OEM / ODM"}</p>
               <h1 className="mt-4 section-hero-title text-balance font-bold tracking-tight whitespace-pre-line">
-                {locale === "zh" ? "智能卡与 NFC 标签\n制造商及解决方案提供商" : "Smart Card & NFC Tag Manufacturer"}
+                {locale === "zh" ? "智能卡与 NFC 标签" : "Smart Card & NFC Tag"}
+                <span className="block text-primary">{locale === "zh" ? "制造与解决方案" : "Manufacturer"}</span>
               </h1>
               <p className="mt-4 text-base lg:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {locale === "zh" ? "从选材打样、定制印刷到批量编码，我们为门禁、票务和产品防伪项目生产智能卡与 NFC 标签，并提供安全发行与在线验真方案。" : "We print and encode custom cards and labels for access control, ticketing and product authentication. Our engineers help you test samples, set up secure issuance and integrate NFC verification."}
+                {locale === "zh" ? "从印刷打样到批量编码，我们为门禁、票务和产品防伪项目定制智能卡与 NFC 标签，并提供安全发行和在线验真方案。" : "Custom printing, secure encoding and NFC verification for access cards, event tickets and product seals. Test samples with your readers before we start production."}
               </p>
               <div className="mt-6 flex flex-wrap gap-3 justify-center lg:justify-start">
                 {heroPrimary && (
@@ -361,7 +362,7 @@ function Home() {
                     {heroPrimary.label} <ArrowRight size={16} />
                   </Link>
                 )}
-                {modules.products && (
+                {modules.products && heroPrimary?.to !== "/$locale/products" && (
                   <Link
                     to="/$locale/products"
                     params={{ locale }}
@@ -373,18 +374,27 @@ function Home() {
               </div>
             </div>
 
-            <div className="mx-auto grid w-full max-w-[540px] grid-cols-2 gap-2 overflow-hidden rounded-2xl bg-background p-2 shadow-lg ring-1 ring-border sm:gap-3 sm:p-3">
+            <figure className="mx-auto w-full max-w-[680px] overflow-hidden rounded-2xl bg-background shadow-lg ring-1 ring-border">
               <img
-                src="/images/smart-cards.webp"
-                alt={locale === "zh" ? "接触式与非接触式智能卡" : "Contact and contactless smart cards"}
-                width={500}
-                height={236}
+                src="/images/hero-products.webp"
+                alt={locale === "zh" ? "智能卡、腕带、钥匙扣及卷装 NFC 标签" : "Smart cards, wristband, key fob and NFC label roll"}
+                width={1515}
+                height={289}
                 fetchPriority="high"
-                className="col-span-2 w-full rounded-xl"
+                className="aspect-[16/5] w-full object-cover object-left"
               />
-              <img src="/images/ntag424-dna.webp" alt={locale === "zh" ? "圆形 NFC 背胶标签" : "Round adhesive NFC tags"} width={1400} height={933} decoding="async" className="w-full rounded-xl" />
-              <img src="/images/tamper-evident.webp" alt={locale === "zh" ? "卷装防拆标签与包装封签" : "Tamper-evident label rolls and packaging seals"} width={1400} height={933} decoding="async" className="w-full rounded-xl" />
-            </div>
+              <div className="grid grid-cols-2 gap-px bg-border">
+                {[
+                  { src: "/images/ntag424-dna.webp", label: locale === "zh" ? "NFC 背胶标签" : "Adhesive NFC tags" },
+                  { src: "/images/tamper-evident.webp", label: locale === "zh" ? "防拆封签" : "Tamper-evident seals" },
+                ].map((sample) => (
+                  <div key={sample.src} className="bg-white">
+                    <img src={sample.src} alt="" width={1400} height={933} decoding="async" className="aspect-[2/1] w-full object-contain" />
+                    <p className="px-2 pb-3 text-center text-xs font-medium text-slate-700">{sample.label}</p>
+                  </div>
+                ))}
+              </div>
+            </figure>
           </div>
         </div>
       </section>
@@ -479,22 +489,27 @@ function Home() {
         </section>
       )}
 
-      {/* Why NFCTEC */}
-      <section className="section-main bg-surface/40 border-y border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <SectionHeader eyebrow={locale === "zh" ? "生产与品控" : "PRODUCTION & QUALITY"} title={locale === "zh" ? "从印刷到出货检测" : "From Printing to Final Inspection"} />
-          <div className="grid md:grid-cols-3 gap-5">
+      {/* Production */}
+      <section className="bg-[#0b293b] py-12 text-white lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-9 px-6 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:px-10">
+          <div>
+            <p className="text-xs font-semibold tracking-widest text-cyan-200">{locale === "zh" ? "生产与品控" : "PRODUCTION & QUALITY"}</p>
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance text-white lg:text-4xl">
+              {locale === "zh" ? "从印刷打样到出货检测" : "From Printing to Final Inspection"}
+            </h2>
+            <p className="mt-5 max-w-md leading-relaxed text-slate-200">
+              {locale === "zh" ? "门禁卡需要在现场读卡器上测试，包装标签则要贴在实际产品上验证。我们根据使用环境确定样品测试项目。" : "Test a badge on your access reader or a label on the finished package. We plan sample checks around how your product will be used."}
+            </p>
+          </div>
+          <div className="divide-y divide-white/20">
             {whyItems.map((item) => (
-              <div
-                key={item.t}
-                className="overflow-hidden rounded-xl border border-border bg-card"
-              >
-                <img src={item.image} alt="" width={493} height={236} loading="lazy" decoding="async" className="aspect-[2/1] w-full object-cover" />
-                <div className="p-6">
-                  <h3 className="font-display text-lg font-semibold mb-2">{item.t}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.d}</p>
+              <article key={item.t} className="grid items-center gap-4 py-5 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <img src={item.image} alt="" width={493} height={236} loading="lazy" decoding="async" className="aspect-[2/1] w-full rounded-lg object-cover sm:aspect-[3/2]" />
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-white">{item.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200">{item.d}</p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -613,24 +628,15 @@ function Home() {
       <section className="section-tight">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <SectionHeader eyebrow={locale === "zh" ? "合作流程" : "HOW WE WORK"} title={locale === "zh" ? "从需求到交付，流程清晰" : "From Requirements to Delivery"} />
-          <div className="grid md:grid-cols-3 gap-5">
-            {processSteps.map((step, i) => (
-              <div
-                key={step.step}
-                className="relative rounded-xl border border-border bg-card p-7 min-h-[11rem]"
-              >
-                <span className="font-display text-3xl font-bold text-primary">{step.step}</span>
-                <h3 className="mt-2 font-display text-lg font-semibold">{step.t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{step.d}</p>
-                {i < processSteps.length - 1 && (
-                  <ArrowRight
-                    size={16}
-                    className="hidden md:block absolute top-1/2 -right-3 -translate-y-1/2 text-border"
-                  />
-                )}
-              </div>
+          <ol className="grid md:grid-cols-3">
+            {processSteps.map((step) => (
+              <li key={step.step} className="relative border-l border-border pl-8 pb-8 last:pb-0 md:border-l-0 md:border-t md:pl-0 md:pr-8 md:pt-8 md:pb-0">
+                <span className="absolute top-0 left-0 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground ring-4 ring-background md:translate-x-0 md:-translate-y-1/2">{step.step}</span>
+                <h3 className="font-display text-lg font-semibold">{step.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.d}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -722,12 +728,15 @@ function Home() {
             <p className="section-label">{locale === "zh" ? "采购常见问题" : "BUYER FAQ"}</p>
             <h2 className="mt-3 font-display text-3xl font-semibold">{locale === "zh" ? "定制 NFC 产品常见问题" : "Custom NFC Manufacturing FAQs"}</h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="divide-y divide-border border-y border-border">
             {procurementFaq[locale === "zh" ? "zh" : "en"].map((item) => (
-              <article key={item.q} className="rounded-2xl border border-border bg-card-gradient p-6">
-                <h3 className="font-display text-base font-semibold">{item.q}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
-              </article>
+              <details key={item.q} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-display text-base font-semibold hover:text-primary [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span aria-hidden="true" className="text-2xl font-normal text-primary group-open:rotate-45">+</span>
+                </summary>
+                <p className="max-w-3xl pb-6 leading-relaxed text-muted-foreground">{item.a}</p>
+              </details>
             ))}
           </div>
           {modules.contact && (
