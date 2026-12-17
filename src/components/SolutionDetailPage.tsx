@@ -25,7 +25,7 @@ export function SolutionDetailPage({
 
   return (
     <>
-      <section className="relative pt-20 lg:pt-28 pb-10 lg:pb-14 border-b border-border bg-gradient-to-br from-background to-primary/5">
+      <section className="relative pt-8 lg:pt-12 pb-10 lg:pb-14 border-b border-border bg-gradient-to-br from-background to-primary/5">
         
         <div className="relative mx-auto max-w-6xl px-6 lg:px-10">
           <Link
@@ -37,7 +37,7 @@ export function SolutionDetailPage({
           </Link>
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 flex items-start gap-4">
-              <div className="hidden sm:grid w-14 h-14 rounded-2xl bg-primary/10 border border-primary/30 place-items-center shrink-0">
+              <div className="hidden lg:grid w-11 h-11 rounded-2xl bg-primary/10 border border-primary/30 place-items-center shrink-0">
                 <Icon size={26} className="text-primary" />
               </div>
               <div className="flex-1">
@@ -54,7 +54,7 @@ export function SolutionDetailPage({
         </div>
       </section>
 
-      <section className="py-14 lg:py-16 border-b border-border">
+      <section className="py-10 lg:py-14 border-b border-border">
         <div className="mx-auto max-w-6xl px-6 lg:px-10 grid lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-3">
             <div className="text-xs font-mono text-primary uppercase tracking-widest">{zh ? "概述" : "Overview"}</div>
@@ -66,7 +66,7 @@ export function SolutionDetailPage({
       </section>
 
       {solution.body ? (
-        <section className="py-14 lg:py-16 border-b border-border">
+        <section className="py-10 lg:py-14 border-b border-border">
           <div className="mx-auto max-w-6xl px-6 lg:px-10 grid lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-3">
               <div className="text-xs font-mono text-primary uppercase tracking-widest">{zh ? "说明" : "Notes"}</div>
@@ -80,7 +80,7 @@ export function SolutionDetailPage({
 
       <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h2 className="font-display text-2xl lg:text-3xl tracking-tight mb-10">
+          <h2 className="font-display text-2xl lg:text-3xl tracking-tight mb-6">
             {zh ? "我们可以提供的支持" : "What We Can Support"}
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -97,7 +97,7 @@ export function SolutionDetailPage({
       {solution.workflow.length > 0 ? (
         <section className="py-16 lg:py-20 border-t border-border bg-surface/30">
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
-            <h2 className="font-display text-2xl lg:text-3xl tracking-tight mb-10">
+            <h2 className="font-display text-2xl lg:text-3xl tracking-tight mb-6">
               {zh ? "项目实施流程" : "Project Process"}
             </h2>
             <ol className="grid md:grid-cols-2 gap-4">
