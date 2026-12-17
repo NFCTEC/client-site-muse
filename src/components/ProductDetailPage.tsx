@@ -109,13 +109,13 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
       </section>
 
       <section className="pb-16 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className={`mx-auto max-w-7xl px-6 lg:px-10 grid gap-7 lg:gap-14 items-start ${images.length ? "lg:grid-cols-2" : ""}`}>
           {images.length > 0 && (
-            <div className={`grid gap-4 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
-              {images.map((img) => (
+            <div className={`grid gap-3 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+              {images.map((img, index) => (
                 <div
                   key={img.src}
-                  className="relative rounded-xl border border-border bg-surface overflow-hidden aspect-[4/3] grid place-items-center p-4 sm:p-6"
+                  className={`flex flex-col rounded-xl border border-border overflow-hidden bg-white ${index === 0 ? "col-span-full" : ""}`}
                 >
                   <img
                     src={img.src}
@@ -125,10 +125,10 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
                     loading={img.src === images[0]?.src ? "eager" : "lazy"}
                     fetchPriority={img.src === images[0]?.src ? "high" : "auto"}
                     decoding="async"
-                    className="h-full w-full object-contain"
+                    className="aspect-[3/2] w-full object-contain"
                   />
                   {img.label && (
-                    <span className="absolute bottom-3 left-3 text-[10px] font-mono text-muted-foreground bg-background border border-border rounded-md px-2.5 py-0.5">
+                    <span className="mt-auto text-xs text-muted-foreground bg-background border-t border-border px-3 py-2 [overflow-wrap:anywhere]">
                       {img.label}
                     </span>
                   )}
@@ -146,7 +146,7 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
             <div className="inline-flex items-center gap-2 text-[11px] font-mono text-primary border border-primary/30 rounded-full px-3 py-1 mb-5">
               <Radio size={12} /> {categoryLabel}
             </div>
-            <h1 className="font-display text-4xl lg:text-5xl tracking-tight text-balance">{product.name}</h1>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl [overflow-wrap:anywhere] tracking-tight text-balance">{product.name}</h1>
             {product.tagline && (
               <p className="mt-3 text-base text-muted-foreground">{product.tagline}</p>
             )}
@@ -239,16 +239,16 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
 
       {(product.specs.length > 0 || product.useCases.length > 0) && (
         <section className="py-16 lg:py-24 border-t border-border">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <div className={`mx-auto max-w-7xl px-6 lg:px-10 grid gap-10 lg:gap-14 ${product.specs.length && product.useCases.length ? "lg:grid-cols-2" : ""}`}>
             {product.specs.length > 0 && (
               <div>
                 <p className="text-xs font-mono text-primary mb-3">{t("SPECIFICATIONS", "规格参数")}</p>
                 <h2 className="font-display text-3xl tracking-tight mb-8">{t("Technical specs", "技术规格")}</h2>
                 <dl className="divide-y divide-border border border-border rounded-2xl overflow-hidden bg-surface/40">
                   {product.specs.map(({ key, value }) => (
-                    <div key={key} className="grid grid-cols-5 gap-4 px-5 py-3 text-sm">
-                      <dt className="col-span-2 text-muted-foreground">{key}</dt>
-                      <dd className="col-span-3 font-mono">{value}</dd>
+                    <div key={key} className="grid sm:grid-cols-5 gap-1 sm:gap-4 px-4 py-3 text-sm [overflow-wrap:anywhere] even:bg-surface">
+                      <dt className="sm:col-span-2 text-muted-foreground">{key}</dt>
+                      <dd className="sm:col-span-3 font-medium">{value}</dd>
                     </div>
                   ))}
                 </dl>
