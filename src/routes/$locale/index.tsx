@@ -18,7 +18,6 @@ import {
   ArrowRight,
   Boxes,
   Car,
-  CheckCircle2,
   Code2,
   Cpu,
   Fingerprint,
@@ -314,17 +313,23 @@ function Home() {
           ? "lg:grid-cols-2"
           : "lg:grid-cols-1";
 
-  const whyItems = locale === "zh"
-    ? [
-        { t: "材料与天线选型", d: "根据包装、安装表面、尺寸和使用环境评估芯片、天线、材料及印刷工艺。" },
-        { t: "制造与安全编码衔接", d: "同一项目可协调标签或卡片生产、UID 数据交付、NTAG424 DNA 密钥配置与个人化测试。" },
-        { t: "从样品验证到批量交付", d: "先确认样品、读取效果和编码要求，再安排批量生产与质量检查。" },
-      ]
-    : [
-        { t: "Built Around Your Application", d: "Specify the packaging, mounting surface, size and environment. We help evaluate chip, antenna, material and print options." },
-        { t: "Manufacturing Meets Secure Encoding", d: "Coordinate card or label production with UID data export, NTAG424 DNA key configuration and personalization testing." },
-        { t: "Validate Before Scaling", d: "Review samples, NFC read performance and encoding requirements before bulk production and quality checks." },
-      ];
+  const whyItems = [
+    {
+      image: "/images/card-printing.webp",
+      t: locale === "zh" ? "智能卡印刷与层压" : "Card Printing & Lamination",
+      d: locale === "zh" ? "根据卡面设计选择材料和表面工艺。先打样确认颜色、厚度和读卡性能，再批量生产。" : "Choose the material and finish for your artwork. Check the sample for color, thickness and reader compatibility before the production run.",
+    },
+    {
+      image: "/images/rfid-production.webp",
+      t: locale === "zh" ? "NFC 标签生产" : "NFC Label Production",
+      d: locale === "zh" ? "根据粘贴表面和包装尺寸选择天线、面材和背胶。使用自动贴标机时，还需确认卷向和标签间距。" : "Match the antenna, face material and adhesive to your packaging. For automatic labeling, specify the roll direction and label spacing.",
+    },
+    {
+      image: "/images/quality-testing.webp",
+      t: locale === "zh" ? "编码与质量检测" : "Encoding & Quality Checks",
+      d: locale === "zh" ? "按项目要求核对写入数据和读取结果。需要追溯时，可提供芯片 UID 与产品序列号的对应文件。" : "Check encoded data and read performance against your specifications. For traceability, request a file matching each chip UID to its product serial number.",
+    },
+  ];
 
   const processSteps = locale === "zh"
     ? [
@@ -374,23 +379,17 @@ function Home() {
               </div>
             </div>
 
-            {/* Product-focused concept imagery, not a photograph of NFCTEC's actual factory. */}
-            <div className="w-full max-w-[600px] mx-auto lg:ml-auto">
-              <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lg">
-                <img
-                  src="/images/nfctec-nfc-manufacturing-applications.webp"
-                  alt={locale === "zh" ? "智能卡与 NFC 标签应用示意图" : "Smart card and NFC tag applications illustration"}
-                  width={1536}
-                  height={1024}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block aspect-[3/2] w-full object-cover"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-background px-4 py-3 sm:px-5">
-                  <span className="text-xs font-semibold tracking-wide text-foreground">{locale === "zh" ? "智能卡与 NFC 标签" : "Smart Cards & NFC Tags"}</span>
-                  <span className="text-xs text-muted-foreground">{locale === "zh" ? "应用示意图" : "Application illustration"}</span>
-                </div>
-              </div>
+            <div className="mx-auto grid w-full max-w-[540px] grid-cols-2 gap-2 overflow-hidden rounded-2xl bg-background p-2 shadow-lg ring-1 ring-border sm:gap-3 sm:p-3">
+              <img
+                src="/images/smart-cards.webp"
+                alt={locale === "zh" ? "接触式与非接触式智能卡" : "Contact and contactless smart cards"}
+                width={500}
+                height={236}
+                fetchPriority="high"
+                className="col-span-2 w-full rounded-xl"
+              />
+              <img src="/images/ntag424-dna.webp" alt={locale === "zh" ? "圆形 NFC 背胶标签" : "Round adhesive NFC tags"} width={1400} height={933} decoding="async" className="w-full rounded-xl" />
+              <img src="/images/tamper-evident.webp" alt={locale === "zh" ? "卷装防拆标签与包装封签" : "Tamper-evident label rolls and packaging seals"} width={1400} height={933} decoding="async" className="w-full rounded-xl" />
             </div>
           </div>
         </div>
@@ -410,14 +409,14 @@ function Home() {
             </div>
             <div className={`grid sm:grid-cols-2 gap-5 ${modules.products && modules.solutions ? "lg:grid-cols-4" : ""}`}>
               {[
-                { src: "/images/nfctec-custom-smart-cards.webp", en: "Custom Smart Cards", zh: "定制智能卡", den: "Printed PVC cards, chip options and bulk production.", dzh: "PVC 卡片印刷、芯片选型与批量制造。", to: "/$locale/products" as const },
-                { src: "/images/nfctec-nfc-tags-and-inlays.webp", en: "NFC Tags & Inlays", zh: "NFC 标签与 Inlay", den: "Custom antenna formats, adhesive labels and chip selection.", dzh: "定制天线结构、背胶标签及芯片选型。", to: "/$locale/products" as const },
+                { src: "/images/premium-printed-cards.webp", en: "Custom Smart Cards", zh: "定制智能卡", den: "Printed PVC cards, chip options and bulk production.", dzh: "PVC 卡片印刷、芯片选型与批量制造。", to: "/$locale/products" as const },
+                { src: "/images/nfc-rfid-tags.webp", en: "NFC Tags & Inlays", zh: "NFC 标签与 Inlay", den: "Custom antenna formats, adhesive labels and chip selection.", dzh: "定制天线结构、背胶标签及芯片选型。", to: "/$locale/products" as const },
                 { src: "/images/nfctec-nfc-security-labels.webp", en: "Tamper-Evident Labels", zh: "防拆安全标签", den: "Custom die-cut shapes and holographic security finishes.", dzh: "定制模切形状与全息安全印刷效果。", to: "/$locale/solutions" as const },
-                { src: "/images/nfctec-secure-personalization.webp", en: "Secure Personalization", zh: "安全个人化编码", den: "NFC issuance, key workflows and authentication integration.", dzh: "NFC 发行、密钥流程与验真系统集成。", to: "/$locale/solutions" as const },
+                { src: "/images/secure-encoding.webp", en: "Secure Personalization", zh: "安全个人化编码", den: "NFC issuance, key workflows and authentication integration.", dzh: "NFC 发行、密钥流程与验真系统集成。", to: "/$locale/solutions" as const },
               ].filter((item) => item.to === "/$locale/products" ? modules.products : modules.solutions).map((item) => (
                 <Link key={item.src} to={item.to} params={{ locale }} className="group overflow-hidden rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-shadow">
-                  <div className="aspect-[3/2] overflow-hidden bg-white">
-                    <img src={item.src} alt={locale === "zh" ? `${item.zh}产品展示示意图` : `${item.en} illustrative product photography`} width={640} height={480} loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-105" />
+                  <div className="aspect-[2/1] overflow-hidden bg-white">
+                    <img src={item.src} alt={locale === "zh" ? item.zh : item.en} width={640} height={480} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105" />
                   </div>
                   <div className="p-5">
                     <h3 className="font-display text-lg font-semibold group-hover:text-primary transition-colors">{locale === "zh" ? item.zh : item.en}</h3>
@@ -485,6 +484,27 @@ function Home() {
           </div>
         </section>
       )}
+
+      {/* Why NFCTEC */}
+      <section className="section-main bg-surface/40 border-y border-border">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <SectionHeader eyebrow={locale === "zh" ? "生产与品控" : "PRODUCTION & QUALITY"} title={locale === "zh" ? "从印刷到出货检测" : "From Printing to Final Inspection"} />
+          <div className="grid md:grid-cols-3 gap-5">
+            {whyItems.map((item) => (
+              <div
+                key={item.t}
+                className="overflow-hidden rounded-xl border border-border bg-card"
+              >
+                <img src={item.image} alt="" width={493} height={236} loading="lazy" decoding="async" className="aspect-[2/1] w-full object-cover" />
+                <div className="p-6">
+                  <h3 className="font-display text-lg font-semibold mb-2">{item.t}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Featured industry solutions follow product discovery */}
       {modules.solutions && solutions.length > 0 && (
@@ -619,25 +639,6 @@ function Home() {
           </div>
         </section>
       )}
-
-      {/* Why NFCTEC */}
-      <section className="section-main bg-surface/40 border-y border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <SectionHeader eyebrow={locale === "zh" ? "为什么选择 NFCTEC" : "WHY NFCTEC"} title={locale === "zh" ? "量产前，我们和您确认哪些细节？" : "What We Check Before Production"} sub={locale === "zh" ? "从选型到批量制造，减少您在材料、读卡性能与安全编码之间的协调成本。" : "Bring product design, manufacturing and secure encoding into one coordinated workflow."} />
-          <div className="grid md:grid-cols-3 gap-5">
-            {whyItems.map((item) => (
-              <div
-                key={item.t}
-                className="rounded-xl border border-border bg-card p-7 min-h-[14rem]"
-              >
-                <CheckCircle2 size={20} className="text-primary mb-4" />
-                <h3 className="font-display text-lg font-semibold mb-2">{item.t}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Process */}
       <section className="section-tight">
