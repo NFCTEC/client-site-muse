@@ -1,0 +1,1 @@
+AI-generated manufacturing process illustrations, not actual SZLEJUN facilities or equipment. Label accordingly on the website. Upload WebP files to public/images/.
