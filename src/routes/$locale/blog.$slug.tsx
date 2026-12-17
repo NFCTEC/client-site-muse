@@ -154,7 +154,7 @@ function PostPage() {
 
   return (
     <>
-      <article className="pt-24 lg:pt-32 pb-16">
+      <article className="pt-8 lg:pt-12 pb-14">
         <div className="mx-auto max-w-3xl px-6">
           <Link
             to="/$locale/blog"
@@ -164,23 +164,23 @@ function PostPage() {
             <ArrowLeft size={14} /> {tr("blog.back") ?? "All articles"}
           </Link>
 
-          <div className="flex items-center gap-3 mb-5">
-            <span className="rounded-full bg-primary/10 border border-primary/30 px-2.5 py-1 text-[10px] font-mono text-primary">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-5">
+            <span className="rounded-full bg-primary/10 border border-primary/30 px-2.5 py-1 text-xs text-primary">
               {post.cat}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
+            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
               <Calendar size={12} /> {post.date}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
+            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
               <Clock size={12} /> {post.readMinutes} min read
             </span>
             <PostViewCounter locale={locale as Locale} slug={slug} initialCount={post.viewCount} />
           </div>
 
-          <h1 className="font-display text-4xl lg:text-5xl tracking-tight text-balance mb-6">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight text-balance [overflow-wrap:anywhere] mb-5">
             {post.title}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-12">{post.excerpt}</p>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8">{post.excerpt}</p>
 
           <PostBody body={post.body} />
 
@@ -193,7 +193,7 @@ function PostPage() {
                   params={{ locale, slug: "ntag424-dna" }}
                   className="card-glow group rounded-xl border border-border bg-card-gradient p-5"
                 >
-                  <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider">
                     {locale === "zh" ? "产品" : "Product"}
                   </div>
                   <div className="mt-1 font-display text-sm font-semibold group-hover:text-primary transition-colors">
@@ -205,7 +205,7 @@ function PostPage() {
                   params={{ locale, slug: "ntag424-tool" }}
                   className="card-glow group rounded-xl border border-border bg-card-gradient p-5"
                 >
-                  <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider">
                     {locale === "zh" ? "工具" : "Tool"}
                   </div>
                   <div className="mt-1 font-display text-sm font-semibold group-hover:text-primary transition-colors">
@@ -217,7 +217,7 @@ function PostPage() {
                   params={{ locale }}
                   className="card-glow group rounded-xl border border-border bg-card-gradient p-5"
                 >
-                  <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider">
                     {locale === "zh" ? "询价" : "Quote"}
                   </div>
                   <div className="mt-1 font-display text-sm font-semibold group-hover:text-primary transition-colors">
@@ -232,7 +232,7 @@ function PostPage() {
                   params={{ locale }}
                   className="card-glow group rounded-xl border border-border bg-card-gradient p-5"
                 >
-                  <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">Solutions</div>
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider">Solutions</div>
                   <div className="mt-1 font-display text-sm font-semibold group-hover:text-primary transition-colors">
                     Browse industry playbooks <ArrowRight size={12} className="inline" />
                   </div>
@@ -242,7 +242,7 @@ function PostPage() {
                   params={{ locale }}
                   className="card-glow group rounded-xl border border-border bg-card-gradient p-5"
                 >
-                  <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">Platform</div>
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider">Platform</div>
                   <div className="mt-1 font-display text-sm font-semibold group-hover:text-primary transition-colors">
                     Issue &amp; verify via API <ArrowRight size={12} className="inline" />
                   </div>
@@ -252,7 +252,7 @@ function PostPage() {
                   params={{ locale }}
                   className="card-glow group rounded-xl border border-border bg-card-gradient p-5"
                 >
-                  <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">Contact</div>
+                  <div className="text-xs text-muted-foreground uppercase tracking-wider">Contact</div>
                   <div className="mt-1 font-display text-sm font-semibold group-hover:text-primary transition-colors">
                     Talk to an engineer <ArrowRight size={12} className="inline" />
                   </div>
@@ -266,7 +266,7 @@ function PostPage() {
       {related.length > 0 && (
         <section className="border-t border-border py-16">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <h2 className="font-display text-2xl mb-8">More from the blog</h2>
+            <h2 className="font-display text-2xl mb-8">{locale === "zh" ? "相关文章" : "More from the blog"}</h2>
             <div className="grid md:grid-cols-3 gap-5">
               {related.map((p: BlogItem) => (
                 <Link
@@ -275,7 +275,7 @@ function PostPage() {
                   params={{ locale, slug: p.slug }}
                   className="card-glow rounded-2xl border border-border bg-card-gradient p-6 flex flex-col group"
                 >
-                  <span className="self-start rounded-full bg-primary/10 border border-primary/30 px-2.5 py-1 text-[10px] font-mono text-primary mb-4">
+                  <span className="self-start rounded-full bg-primary/10 border border-primary/30 px-2.5 py-1 text-xs text-primary mb-4">
                     {p.cat}
                   </span>
                   <h3 className="font-display text-base font-semibold mb-2 leading-snug group-hover:text-primary transition-colors">
@@ -283,7 +283,7 @@ function PostPage() {
                   </h3>
                   <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 flex-1">{p.excerpt}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-mono text-primary">
-                    Read <ArrowRight size={12} />
+                    {tr("blog.read")} <ArrowRight size={12} />
                   </span>
                 </Link>
               ))}
