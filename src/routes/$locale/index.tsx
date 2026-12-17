@@ -316,7 +316,7 @@ function Home() {
 
   const whyItems = locale === "zh"
     ? [
-        { t: "按应用定制，而不是只能选现货", d: "根据包装、安装表面、尺寸和使用环境评估芯片、天线、材料及印刷工艺。" },
+        { t: "材料与天线选型", d: "根据包装、安装表面、尺寸和使用环境评估芯片、天线、材料及印刷工艺。" },
         { t: "制造与安全编码衔接", d: "同一项目可协调标签或卡片生产、UID 数据交付、NTAG424 DNA 密钥配置与个人化测试。" },
         { t: "从样品验证到批量交付", d: "先确认样品、读取效果和编码要求，再安排批量生产与质量检查。" },
       ]
@@ -341,16 +341,16 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden section-hero">
+      <section className="relative overflow-hidden section-hero bg-gradient-to-br from-background via-background to-primary/5">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div className="text-center lg:text-left">
-              <p className="section-label">{locale === "zh" ? "NFC 标签与智能卡制造 · OEM/ODM 定制" : "NFC TAG & SMART CARD MANUFACTURING · OEM/ODM"}</p>
-              <h1 className="mt-4 section-hero-title font-bold whitespace-pre-line">
-                {locale === "zh" ? "定制 NFC 标签与智能卡\n制造与安全发行一站式服务" : "Custom NFC Tags & Smart Cards\nBuilt for Your Application"}
+              <p className="section-label">{locale === "zh" ? "深圳 · OEM / ODM 定制生产" : "SHENZHEN, CHINA  ·  OEM / ODM"}</p>
+              <h1 className="mt-4 section-hero-title text-balance font-bold tracking-tight whitespace-pre-line">
+                {locale === "zh" ? "智能卡与 NFC 标签\n制造商及解决方案提供商" : "Smart Card & NFC Tag Manufacturer"}
               </h1>
               <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {locale === "zh" ? "从 NFC 标签、智能卡到防拆安全封条，提供芯片选型、结构与印刷定制、批量生产及安全个人化服务，并支持 NTAG424 DNA SDM 配置与在线验真系统集成。" : "From custom NFC labels and smart cards to tamper-evident security seals, we help you choose the right chip, manufacture your product and securely personalize it. NTAG424 DNA SDM and authentication integration available."}
+                {locale === "zh" ? "从选材打样、定制印刷到批量编码，我们为门禁、票务和产品防伪项目生产智能卡与 NFC 标签，并提供安全发行与在线验真方案。" : "We print and encode custom cards and labels for access control, ticketing and product authentication. Our engineers help you test samples, set up secure issuance and integrate NFC verification."}
               </p>
               <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
                 {heroPrimary && (
@@ -375,11 +375,11 @@ function Home() {
             </div>
 
             {/* Product-focused concept imagery, not a photograph of NFCTEC's actual factory. */}
-            <div className="w-full max-w-[560px] mx-auto lg:ml-auto">
-              <div className="overflow-hidden rounded-xl border border-border bg-surface">
+            <div className="w-full max-w-[600px] mx-auto lg:ml-auto">
+              <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lg">
                 <img
-                  src="/images/nfctec-nfc-tags-and-inlays.webp"
-                  alt={locale === "zh" ? "NFC 智能卡、标签、天线及定制材料展示示意图" : "Illustrative selection of NFC smart cards, labels, antenna inlays and customization materials"}
+                  src="/images/nfctec-nfc-manufacturing-applications.webp"
+                  alt={locale === "zh" ? "智能卡与 NFC 标签应用示意图" : "Smart card and NFC tag applications illustration"}
                   width={1536}
                   height={1024}
                   fetchPriority="high"
@@ -387,8 +387,8 @@ function Home() {
                   className="block aspect-[3/2] w-full object-cover"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-background px-4 py-3 sm:px-5">
-                  <span className="text-xs font-semibold tracking-wide text-foreground">NFCTEC / OEM & ODM</span>
-                  <span className="text-xs text-muted-foreground">{locale === "zh" ? "产品与定制能力示意" : "Product & customization illustration"}</span>
+                  <span className="text-xs font-semibold tracking-wide text-foreground">{locale === "zh" ? "智能卡与 NFC 标签" : "Smart Cards & NFC Tags"}</span>
+                  <span className="text-xs text-muted-foreground">{locale === "zh" ? "应用示意图" : "Application illustration"}</span>
                 </div>
               </div>
             </div>
@@ -396,36 +396,36 @@ function Home() {
         </div>
       </section>
 
-      {/* Procurement-first product discovery */}
-      {modules.products && (
-        <section className="section-main border-y border-border bg-surface/30">
+      {(modules.products || modules.solutions) && (
+        <section className="section-main border-y border-border bg-background">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="mb-8 max-w-2xl">
-              <p className="section-label">{locale === "zh" ? "定制制造" : "CUSTOM MANUFACTURING"}</p>
+            <div className="mb-8 max-w-3xl">
+              <p className="section-label">{locale === "zh" ? "制造能力" : "MANUFACTURING CAPABILITIES"}</p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">
-                {locale === "zh" ? "按需求定制 NFC 标签与智能卡" : "NFC Products Made to Your Specifications"}
+                {locale === "zh" ? "智能卡、标签与安全编码" : "Cards, Labels & Secure Encoding"}
               </h2>
-              <p className="mt-3 text-muted-foreground">
-                {locale === "zh" ? "根据应用选择标签结构、芯片、印刷和编码方式。支持 NFC 标签、智能卡及防拆安全封条 OEM/ODM 定制。" : "Choose the form factor, chip, printing and encoding you need. We support custom NFC labels, smart cards and security seals for OEM/ODM orders."}
+              <p className="mt-3 text-muted-foreground leading-relaxed">
+                {locale === "zh" ? "选择适合项目的产品形式、印刷工艺与编码服务。我们根据您的应用需求评估可行方案。" : "Choose a card or label format, then specify the artwork and the data to encode on each unit."}
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className={`grid sm:grid-cols-2 gap-5 ${modules.products && modules.solutions ? "lg:grid-cols-4" : ""}`}>
               {[
-                { icon: Layers, en: "NFC Labels & Stickers", zh: "NFC 标签与贴纸", descEn: "Custom shapes, inlays and printed labels", descZh: "定制形状、Inlay 与印刷标签" },
-                { icon: Cpu, en: "Smart Cards & JavaCard", zh: "智能卡与 JavaCard", descEn: "PVC cards, dual-interface and secure chips", descZh: "PVC 卡、双界面卡与安全芯片" },
-                { icon: ShieldCheck, en: "Tamper-Evident Labels", zh: "防拆防伪标签", descEn: "NTAG424 DNA TagTamper security labels", descZh: "NTAG424 DNA TagTamper 安全标签" },
-                { icon: Fingerprint, en: "Secure Personalization", zh: "安全个人化编码", descEn: "Key management, SDM and authentication", descZh: "密钥管理、SDM 与在线验证" },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <Link key={item.en} to="/$locale/products" params={{ locale }} className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/60">
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon size={22} /></div>
-                    <h3 className="font-display text-lg font-semibold group-hover:text-primary">{locale === "zh" ? item.zh : item.en}</h3>
-                    <p className="mt-2 min-h-12 text-sm leading-relaxed text-muted-foreground">{locale === "zh" ? item.descZh : item.descEn}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary">{locale === "zh" ? "浏览产品" : "Explore products"} <ArrowRight size={15} /></span>
-                  </Link>
-                );
-              })}
+                { src: "/images/nfctec-custom-smart-cards.webp", en: "Custom Smart Cards", zh: "定制智能卡", den: "Printed PVC cards, chip options and bulk production.", dzh: "PVC 卡片印刷、芯片选型与批量制造。", to: "/$locale/products" as const },
+                { src: "/images/nfctec-nfc-tags-and-inlays.webp", en: "NFC Tags & Inlays", zh: "NFC 标签与 Inlay", den: "Custom antenna formats, adhesive labels and chip selection.", dzh: "定制天线结构、背胶标签及芯片选型。", to: "/$locale/products" as const },
+                { src: "/images/nfctec-nfc-security-labels.webp", en: "Tamper-Evident Labels", zh: "防拆安全标签", den: "Custom die-cut shapes and holographic security finishes.", dzh: "定制模切形状与全息安全印刷效果。", to: "/$locale/solutions" as const },
+                { src: "/images/nfctec-secure-personalization.webp", en: "Secure Personalization", zh: "安全个人化编码", den: "NFC issuance, key workflows and authentication integration.", dzh: "NFC 发行、密钥流程与验真系统集成。", to: "/$locale/solutions" as const },
+              ].filter((item) => item.to === "/$locale/products" ? modules.products : modules.solutions).map((item) => (
+                <Link key={item.src} to={item.to} params={{ locale }} className="group overflow-hidden rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-shadow">
+                  <div className="aspect-[3/2] overflow-hidden bg-white">
+                    <img src={item.src} alt={locale === "zh" ? `${item.zh}产品展示示意图` : `${item.en} illustrative product photography`} width={640} height={480} loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-105" />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-display text-lg font-semibold group-hover:text-primary transition-colors">{locale === "zh" ? item.zh : item.en}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{locale === "zh" ? item.dzh : item.den}</p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">{locale === "zh" ? "了解更多" : "Explore options"} <ArrowRight size={14} /></span>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
@@ -620,44 +620,10 @@ function Home() {
         </section>
       )}
 
-      {/* Custom manufacturing capabilities: illustrative product imagery, not factory photographs. */}
-      <section className="section-main border-y border-border bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-8 max-w-3xl">
-            <p className="section-label">{locale === "zh" ? "定制产品与安全服务" : "CUSTOM PRODUCTS & SECURE SERVICES"}</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">
-              {locale === "zh" ? "从产品制造到安全个人化" : "From Custom Manufacturing to Secure Personalization"}
-            </h2>
-            <p className="mt-3 text-muted-foreground leading-relaxed">
-              {locale === "zh" ? "选择适合项目的产品形式、印刷工艺与编码服务。我们根据您的应用需求评估可行方案。" : "Explore product formats, print options and secure encoding services tailored to your application."}
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              { src: "/images/nfctec-nfc-tags-and-inlays.webp", en: "NFC Tags & Inlays", zh: "NFC 标签与 Inlay", den: "Custom antenna formats, adhesive labels and chip selection.", dzh: "定制天线结构、背胶标签及芯片选型。", to: "/$locale/products" as const },
-              { src: "/images/nfctec-custom-smart-cards.webp", en: "Custom Smart Cards", zh: "定制智能卡", den: "Printed PVC cards, chip options and bulk production.", dzh: "PVC 卡片印刷、芯片选型与批量制造。", to: "/$locale/products" as const },
-              { src: "/images/nfctec-nfc-security-labels.webp", en: "Tamper-Evident Labels", zh: "防拆安全标签", den: "Custom die-cut shapes and holographic security finishes.", dzh: "定制模切形状与全息安全印刷效果。", to: "/$locale/solutions" as const },
-              { src: "/images/nfctec-secure-personalization.webp", en: "Secure Personalization", zh: "安全个人化编码", den: "NFC issuance, key workflows and authentication integration.", dzh: "NFC 发行、密钥流程与验真系统集成。", to: "/$locale/solutions" as const },
-            ].map((item) => (
-              <Link key={item.src} to={item.to} params={{ locale }} className="group overflow-hidden rounded-xl border border-border bg-card hover:border-primary/40 transition-colors">
-                <div className="aspect-[4/3] overflow-hidden bg-white">
-                  <img src={item.src} alt={locale === "zh" ? `${item.zh}产品展示示意图` : `${item.en} illustrative product photography`} width={640} height={480} loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
-                </div>
-                <div className="p-5">
-                  <h3 className="font-display text-lg font-semibold group-hover:text-primary transition-colors">{locale === "zh" ? item.zh : item.en}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{locale === "zh" ? item.dzh : item.den}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">{locale === "zh" ? "了解更多" : "Explore options"} <ArrowRight size={14} /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Why NFCTEC */}
       <section className="section-main bg-surface/40 border-y border-border">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <SectionHeader eyebrow={locale === "zh" ? "为什么选择 NFCTEC" : "WHY NFCTEC"} title={locale === "zh" ? "不仅提供产品，更帮助您解决应用问题" : "More Than a Product Supplier"} sub={locale === "zh" ? "从选型到批量制造，减少您在材料、读卡性能与安全编码之间的协调成本。" : "Bring product design, manufacturing and secure encoding into one coordinated workflow."} />
+          <SectionHeader eyebrow={locale === "zh" ? "为什么选择 NFCTEC" : "WHY NFCTEC"} title={locale === "zh" ? "量产前，我们和您确认哪些细节？" : "What We Check Before Production"} sub={locale === "zh" ? "从选型到批量制造，减少您在材料、读卡性能与安全编码之间的协调成本。" : "Bring product design, manufacturing and secure encoding into one coordinated workflow."} />
           <div className="grid md:grid-cols-3 gap-5">
             {whyItems.map((item) => (
               <div
