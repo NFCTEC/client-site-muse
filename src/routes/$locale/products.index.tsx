@@ -84,10 +84,10 @@ function ProductGrid({ items, locale }: { items: CmsProduct[]; locale: string })
         return (
           <div
             key={p.id}
-            className="card-equal group rounded-xl border border-border bg-card p-6"
+            className="card-equal group relative overflow-hidden rounded-xl border border-border bg-card p-5 transition-shadow hover:shadow-md focus-within:ring-2 focus-within:ring-primary"
           >
             {p.heroImage ? (
-              <div className="mb-5 aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-surface p-4">
+              <div className="-mx-5 -mt-5 mb-5 aspect-[3/2] overflow-hidden border-b border-border bg-white">
                 <img
                   src={p.heroImage}
                   alt={p.name}
@@ -95,7 +95,7 @@ function ProductGrid({ items, locale }: { items: CmsProduct[]; locale: string })
                   height={480}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="h-full w-full object-contain motion-safe:transition-transform duration-300 motion-safe:group-hover:scale-105"
                 />
               </div>
             ) : (
@@ -107,7 +107,7 @@ function ProductGrid({ items, locale }: { items: CmsProduct[]; locale: string })
             <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-6">{p.description}</p>
             <Link
               {...ctaTo}
-              className="text-sm text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all"
+              className={p.hasDetailPage ? "inline-flex items-center gap-2 text-sm font-semibold text-primary after:absolute after:inset-0" : "text-sm text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all"}
             >
               {p.hasDetailPage ? tr("ind.learnMore") : tr("hero.cta2")} <ArrowRight size={14} />
             </Link>
