@@ -112,37 +112,35 @@ function Home() {
           ? { to: "/$locale/solutions" as const, label: tr("home.viewAll.solutions"), params: { locale } }
           : null;
 
-  const whyItems = [
-    {
-      t: locale === "zh" ? "智能卡印刷与层压" : "Card Printing & Lamination",
-      d: locale === "zh" ? "根据卡面设计选择材料和表面工艺。先打样确认颜色、厚度和读卡性能，再批量生产。" : "Choose the material and finish for your artwork. Check the sample for color, thickness and reader compatibility before the production run.",
-    },
-    {
-      t: locale === "zh" ? "NFC 标签生产" : "NFC Label Production",
-      d: locale === "zh" ? "根据粘贴表面和包装尺寸选择天线、面材和背胶。使用自动贴标机时，还需确认卷向和标签间距。" : "Match the antenna, face material and adhesive to your packaging. For automatic labeling, specify the roll direction and label spacing.",
-    },
-    {
-      t: locale === "zh" ? "编码与质量检测" : "Encoding & Quality Checks",
-      d: locale === "zh" ? "按项目要求核对写入数据和读取结果。需要追溯时，可提供芯片 UID 与产品序列号的对应文件。" : "Check encoded data and read performance against your specifications. For traceability, request a file matching each chip UID to its product serial number.",
-    },
-  ];
+  const productionSteps = locale === "zh"
+    ? [
+        ["印刷与层压", "打样确认颜色、表面工艺和卡片厚度。"],
+        ["标签定制", "根据包装材质和粘贴位置选择天线与背胶。"],
+        ["编码与检测", "核对写入数据和读卡效果，可提供 UID 对照表。"],
+      ]
+    : [
+        ["Card printing", "Approve color, finish and thickness on a sample card."],
+        ["Label design", "Match the antenna and adhesive to your packaging."],
+        ["Secure encoding", "Check read performance and encoded data. UID reports are available on request."],
+      ];
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-background via-surface to-primary/10 pt-24 pb-10 sm:pt-28 lg:pt-32 lg:pb-20">
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full">
-          <div className="grid lg:grid-cols-[0.94fr_1.06fr] gap-8 lg:gap-12 items-center">
-            <div className="text-center lg:text-left">
-              <p className="inline-flex items-center gap-3 text-xs font-semibold tracking-widest text-primary before:h-0.5 before:w-8 before:bg-current">{locale === "zh" ? "深圳 · OEM / ODM 定制生产" : "SHENZHEN, CHINA  ·  OEM / ODM"}</p>
-              <h1 className="mt-4 section-hero-title text-balance font-bold tracking-tight whitespace-pre-line">
-                {locale === "zh" ? "智能卡与 NFC 标签" : "Smart Card & NFC Tag"}
-                <span className="block text-primary">{locale === "zh" ? "制造与解决方案" : "Manufacturer"}</span>
-              </h1>
-              <p className="mt-4 text-base lg:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {locale === "zh" ? "定制门禁卡、票卡和防伪标签，提供打样、批量编码与在线验真服务。" : "Custom cards and NFC labels for access, ticketing and product authentication, from printed samples to encoded batches."}
+      <section className="overflow-hidden bg-gradient-to-b from-background to-[#dae9f7] pt-24 dark:to-surface sm:pt-28 lg:pt-32">
+        <div className="mx-auto max-w-7xl px-5 text-center">
+          <div className="mx-auto max-w-5xl">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                {locale === "zh" ? "深圳 · 智能卡与 NFC 标签制造商" : "OEM Manufacturer · Shenzhen, China"}
               </p>
-              <div className="mt-6 flex flex-wrap gap-3 justify-center lg:justify-start">
+              <h1 className="mt-4 text-balance font-display text-[clamp(2.125rem,5vw,4rem)] font-semibold leading-[1.08] tracking-[-0.04em]">
+                {locale === "zh" ? "定制智能卡与 NFC 标签" : "Custom Smart Cards & NFC Tags"}
+              </h1>
+              <p className="mx-auto mt-5 max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
+                {locale === "zh" ? "从样品到量产，提供定制印刷、安全编码与产品验真方案。" : "From samples to volume production, we print and encode cards and labels for access control, ticketing and product authentication."}
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 {heroPrimary && (
                   <Link
                     to={heroPrimary.to}
@@ -156,7 +154,7 @@ function Home() {
                   <Link
                     to="/$locale/products"
                     params={{ locale }}
-                    className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-background px-6 py-3 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
+                    className="inline-flex items-center gap-2 px-3 py-3 text-sm font-semibold hover:text-primary transition-colors"
                   >
                     {locale === "zh" ? "浏览产品" : "Explore Products"} <ArrowRight size={16} />
                   </Link>
@@ -164,14 +162,14 @@ function Home() {
               </div>
             </div>
 
-            <figure className="mx-auto w-full max-w-[680px] overflow-hidden rounded-xl">
+            <figure className="mx-auto mt-7 w-full max-w-[850px] sm:mt-9">
               <img
                 src="/images/hero-products.webp"
                 alt={locale === "zh" ? "智能卡、腕带、钥匙扣及卷装 NFC 标签" : "Smart cards, wristband, key fob and NFC label roll"}
                 width={1515}
                 height={289}
                 fetchPriority="high"
-                className="aspect-[16/5] w-full object-cover object-left"
+                className="block aspect-[13/4] w-full object-cover object-left [mask-image:linear-gradient(to_right,transparent,black_9%,black_96%,transparent),linear-gradient(to_bottom,transparent,black_9%,black_94%,transparent)] [mask-composite:intersect]"
               />
             </figure>
           </div>
@@ -194,7 +192,7 @@ function Home() {
                 </Link>
               }
             />
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-8">
               {products.map((p: CmsProduct) => {
                 const Icon = getIcon(p.icon);
                 const linkProps = p.hasDetailPage
@@ -209,7 +207,7 @@ function Home() {
                     className="group min-w-0"
                   >
                     {p.heroImage ? (
-                       <div className="mb-4 aspect-[3/2] overflow-hidden rounded-lg bg-white">
+                       <div className="mb-4 aspect-[3/2] overflow-hidden rounded-lg bg-white ring-1 ring-border">
                          <img src={p.heroImage} alt={p.name} width={480} height={360} loading="lazy" decoding="async" className="h-full w-full object-contain motion-safe:transition-transform motion-safe:group-hover:scale-105" />
                        </div>
                      ) : (
@@ -230,24 +228,21 @@ function Home() {
       )}
 
       {/* Production */}
-      <section className="bg-[#0b293b] py-12 text-white lg:py-20">
-        <div className="mx-auto grid max-w-7xl gap-9 px-6 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:px-10">
+      <section className="bg-surface py-10 lg:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
+          <img src="/images/rfid-production.webp" alt={locale === "zh" ? "卷装标签生产线" : "Roll label production line"} width={495} height={236} loading="lazy" className="w-full rounded-lg" />
           <div>
-            <p className="text-xs font-semibold tracking-widest text-cyan-200">{locale === "zh" ? "生产与品控" : "PRODUCTION & QUALITY"}</p>
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-balance text-white lg:text-4xl">
-              {locale === "zh" ? "从印刷打样到出货检测" : "From Printing to Final Inspection"}
+            <h2 className="mb-4 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              {locale === "zh" ? "生产与质量控制" : "Manufacturing & Quality Control"}
             </h2>
-            <img src="/images/rfid-production.webp" alt={locale === "zh" ? "卷装标签生产线" : "Roll label production line"} width={495} height={236} loading="lazy" className="mt-6 w-full rounded-lg" />
-          </div>
-          <div className="divide-y divide-white/20">
-            {whyItems.map((item) => (
-              <article key={item.t} className="py-5 first:pt-0 last:pb-0">
-                <div>
-                  <h3 className="font-display text-lg font-semibold text-white">{item.t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-200">{item.d}</p>
+            <dl className="divide-y divide-border">
+              {productionSteps.map(([title, detail]) => (
+                <div key={title} className="grid gap-1 py-4 text-sm leading-relaxed sm:grid-cols-[9rem_1fr] sm:gap-5">
+                  <dt className="font-semibold">{title}</dt>
+                  <dd className="text-muted-foreground">{detail}</dd>
                 </div>
-              </article>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </section>
@@ -257,7 +252,7 @@ function Home() {
         <section className="py-10 lg:py-14">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <SectionHeader
-              title={tr("home.featured.solutions")}
+              title={locale === "zh" ? "行业方案" : "Industry Solutions"}
               action={
                 <Link
                   to="/$locale/solutions"
@@ -282,10 +277,9 @@ function Home() {
 
       {/* Buyer FAQ: visible answers match structured data and preserve existing pages. */}
       <section className="py-10 lg:py-14 bg-surface">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="mb-8">
-            <p className="section-label">{locale === "zh" ? "采购常见问题" : "BUYER FAQ"}</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold">{locale === "zh" ? "定制 NFC 产品常见问题" : "Custom NFC Manufacturing FAQs"}</h2>
+            <h2 className="mt-3 font-display text-3xl font-semibold">{locale === "zh" ? "采购常见问题" : "Buyer FAQs"}</h2>
           </div>
           <div className="divide-y divide-border border-y border-border">
             {procurementFaq[locale === "zh" ? "zh" : "en"].map((item) => (
