@@ -230,7 +230,6 @@ type PillarDef = {
   module: ModuleKey;
   to: "/$locale/products" | "/$locale/platform" | "/$locale/solutions";
   search?: { tab: "sw" | "hw" };
-  image?: string;
 };
 
 const pillarDefs: PillarDef[] = [
@@ -241,7 +240,6 @@ const pillarDefs: PillarDef[] = [
     module: "products",
     to: "/$locale/products",
     search: { tab: "hw" },
-    image: "/images/nfctec-nfc-manufacturing-applications.webp",
   },
   {
     icon: Code2,
@@ -250,7 +248,6 @@ const pillarDefs: PillarDef[] = [
     module: "products",
     to: "/$locale/products",
     search: { tab: "sw" },
-    image: "/images/nfctec-cloud-services-security.webp",
   },
   {
     icon: Layers,
@@ -258,7 +255,6 @@ const pillarDefs: PillarDef[] = [
     descKey: "pillar.sol.desc",
     module: "platform",
     to: "/$locale/platform",
-    image: "/images/nfctec-cloud-services-security.webp",
   },
   {
     icon: Wrench,
@@ -266,7 +262,6 @@ const pillarDefs: PillarDef[] = [
     descKey: "pillar.dev.desc",
     module: "solutions",
     to: "/$locale/solutions",
-    image: "/images/nfctec-brand-protection-authentication.webp",
   },
 ];
 
@@ -288,11 +283,10 @@ function Home() {
       d: tr(p.descKey),
       to: p.to,
       search: p.search,
-      image: p.image,
     }));
 
   const visibleIndustries = modules.solutions
-    ? industries.filter((ind) => solutionSlugs.has(ind.k.replace("ind.", "")))
+    ? industries.filter((ind) => solutionSlugs.has(ind.k.replace("ind.", "")) && !solutions.some((s: CmsSolution) => ind.k === `ind.${s.slug}`))
     : [];
 
   const heroPrimary =
@@ -348,16 +342,16 @@ function Home() {
       {/* Hero */}
       <section className="relative overflow-hidden section-hero bg-gradient-to-br from-background via-background to-primary/5">
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10 w-full">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <div className="grid lg:grid-cols-2 gap-7 lg:gap-14 items-center">
             <div className="text-center lg:text-left">
               <p className="section-label">{locale === "zh" ? "深圳 · OEM / ODM 定制生产" : "SHENZHEN, CHINA  ·  OEM / ODM"}</p>
               <h1 className="mt-4 section-hero-title text-balance font-bold tracking-tight whitespace-pre-line">
                 {locale === "zh" ? "智能卡与 NFC 标签\n制造商及解决方案提供商" : "Smart Card & NFC Tag Manufacturer"}
               </h1>
-              <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">
+              <p className="mt-4 text-base lg:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">
                 {locale === "zh" ? "从选材打样、定制印刷到批量编码，我们为门禁、票务和产品防伪项目生产智能卡与 NFC 标签，并提供安全发行与在线验真方案。" : "We print and encode custom cards and labels for access control, ticketing and product authentication. Our engineers help you test samples, set up secure issuance and integrate NFC verification."}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
+              <div className="mt-6 flex flex-wrap gap-3 justify-center lg:justify-start">
                 {heroPrimary && (
                   <Link
                     to={heroPrimary.to}
@@ -414,14 +408,14 @@ function Home() {
                 { src: "/images/nfctec-nfc-security-labels.webp", en: "Tamper-Evident Labels", zh: "防拆安全标签", den: "Custom die-cut shapes and holographic security finishes.", dzh: "定制模切形状与全息安全印刷效果。", to: "/$locale/solutions" as const },
                 { src: "/images/secure-encoding.webp", en: "Secure Personalization", zh: "安全个人化编码", den: "NFC issuance, key workflows and authentication integration.", dzh: "NFC 发行、密钥流程与验真系统集成。", to: "/$locale/solutions" as const },
               ].filter((item) => item.to === "/$locale/products" ? modules.products : modules.solutions).map((item) => (
-                <Link key={item.src} to={item.to} params={{ locale }} className="group overflow-hidden rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-shadow">
+                <Link key={item.src} to={item.to} params={{ locale }} className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-md transition-shadow">
                   <div className="aspect-[2/1] overflow-hidden bg-white">
                     <img src={item.src} alt={locale === "zh" ? item.zh : item.en} width={640} height={480} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105" />
                   </div>
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <h3 className="font-display text-lg font-semibold group-hover:text-primary transition-colors">{locale === "zh" ? item.zh : item.en}</h3>
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{locale === "zh" ? item.dzh : item.den}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">{locale === "zh" ? "了解更多" : "Explore options"} <ArrowRight size={14} /></span>
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary">{locale === "zh" ? "了解更多" : "Explore options"} <ArrowRight size={14} /></span>
                   </div>
                 </Link>
               ))}
@@ -460,11 +454,11 @@ function Home() {
                   <Link
                     key={p.id}
                     {...linkProps}
-                    className="card-equal rounded-xl border border-border bg-card p-5 group"
+                    className="card-equal group overflow-hidden rounded-xl border border-border bg-card p-5 transition-shadow hover:shadow-md"
                   >
                     {p.heroImage ? (
-                       <div className="mb-4 aspect-[4/3] overflow-hidden rounded-lg border border-border bg-surface p-3">
-                         <img src={p.heroImage} alt={p.name} width={480} height={360} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                       <div className="-mx-5 -mt-5 mb-5 aspect-[3/2] overflow-hidden border-b border-border bg-white">
+                         <img src={p.heroImage} alt={p.name} width={480} height={360} loading="lazy" decoding="async" className="h-full w-full object-contain motion-safe:transition-transform motion-safe:group-hover:scale-105" />
                        </div>
                      ) : (
                        <div className="w-11 h-11 rounded-lg bg-surface border border-border grid place-items-center mb-4">
@@ -553,23 +547,12 @@ function Home() {
 
       {/* All industries */}
       {modules.solutions && visibleIndustries.length > 0 && (
-        <section className="section-main">
+        <section className="py-8 md:py-10">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <SectionHeader
-              eyebrow={tr("ind.eyebrow")}
-              title={tr("ind.title")}
-              sub={tr("ind.sub")}
-              action={
-                <Link
-                  to="/$locale/solutions"
-                  params={{ locale }}
-                  className="inline-flex items-center gap-1 text-sm text-primary hover:gap-2 transition-all shrink-0"
-                >
-                  {tr("home.viewAll.solutions")} <ArrowRight size={14} />
-                </Link>
-              }
-            />
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
+            <h2 className="mb-5 font-display text-xl font-semibold">
+              {solutions.length ? (locale === "zh" ? "更多行业应用" : "More Applications") : tr("ind.title")}
+            </h2>
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {visibleIndustries.map((ind) => {
                 const Icon = ind.icon;
                 const slug = ind.k.replace("ind.", "");
@@ -578,9 +561,9 @@ function Home() {
                     key={ind.k}
                     to="/$locale/solutions/$slug"
                     params={{ locale, slug }}
-                    className="group flex flex-col items-center text-center gap-2.5 rounded-xl border border-border bg-card p-4 min-h-[7.5rem] justify-center hover:border-primary/40 transition-colors"
+                    className="group flex items-center gap-3 rounded-lg bg-surface px-3 py-3 hover:bg-primary/10 hover:text-primary transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 grid place-items-center">
+                    <div className="shrink-0 grid place-items-center text-primary">
                       <Icon size={18} className="text-primary" />
                     </div>
                     <div className="text-xs sm:text-sm font-medium leading-tight">
@@ -610,23 +593,9 @@ function Home() {
                     search={p.search}
                     className="group card-equal rounded-xl border border-border bg-card p-7 hover:border-primary/40 transition-colors"
                   >
-                    {p.image ? (
-                      <div className="mb-5 overflow-hidden rounded-lg border border-border bg-surface">
-                        <img
-                          src={p.image}
-                          alt={locale === "zh" ? `${p.t}产品与应用示意图` : `${p.t} product and application illustration`}
-                          width={640}
-                          height={420}
-                          loading="lazy"
-                          decoding="async"
-                          className="aspect-[3/2] w-full object-contain bg-white p-2 transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    ) : (
-                      <div className="w-12 h-12 rounded-xl bg-surface border border-border grid place-items-center mb-5">
-                        <Icon size={20} className="text-primary" />
-                      </div>
-                    )}
+                    <div className="mb-4 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
+                      <Icon size={22} />
+                    </div>
                     <h3 className="font-display text-xl font-semibold mb-2">{p.t}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.d}</p>
                     <span className="mt-5 inline-flex items-center gap-1 text-sm text-primary">
@@ -650,7 +619,7 @@ function Home() {
                 key={step.step}
                 className="relative rounded-xl border border-border bg-card p-7 min-h-[11rem]"
               >
-                <span className="font-display text-4xl font-bold text-primary/15">{step.step}</span>
+                <span className="font-display text-3xl font-bold text-primary">{step.step}</span>
                 <h3 className="mt-2 font-display text-lg font-semibold">{step.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{step.d}</p>
                 {i < processSteps.length - 1 && (
