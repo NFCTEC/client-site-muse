@@ -82,7 +82,7 @@ function SolutionsIndex() {
       />
 
       <PageSection spacing="main">
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {solutions.map((ind: CmsSolution) => {
             const banner = applicationBanners[ind.slug];
             const iconName = iconBySlug[ind.slug] ?? "Boxes";
@@ -103,11 +103,11 @@ function SolutionsIndex() {
                 )}
                 <div className="p-5 sm:p-6 flex flex-col flex-1">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 grid place-items-center">
+                    <div className="hidden sm:grid w-10 h-10 shrink-0 rounded-lg bg-primary/10 place-items-center">
                       <Icon size={20} className="text-primary" />
                     </div>
                     <div>
-                      <h2 className="font-display text-xl lg:text-2xl tracking-tight">{ind.name}</h2>
+                      <h2 className="font-display text-xl lg:text-2xl tracking-tight [overflow-wrap:anywhere]">{ind.name}</h2>
 
                     </div>
                   </div>
