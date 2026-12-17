@@ -848,13 +848,13 @@ function isHiddenProductSlug(slug: string) {
 
 /** Generic product-form illustrations only; do not imply that a pictured card has a particular IC. */
 const CATALOG_ILLUSTRATIONS: Record<string, string> = {
-  "ntag213-215-216": "/images/nfctec-nfc-tags-and-inlays.webp",
-  "ntag424-dna": "/images/nfctec-nfc-tags-and-inlays.webp",
-  "nfc-labels-and-cards": "/images/nfctec-nfc-manufacturing-applications.webp",
-  "mifare-desfire-ev3": "/images/nfctec-desfire-ev2-ev3-products.webp",
-  "j3r452-javacard": "/images/nfctec-custom-smart-cards.webp",
-  "j3r180-javacard": "/images/nfctec-custom-smart-cards.webp",
-  "j2a040-javacard": "/images/nfctec-custom-smart-cards.webp",
+  "ntag213-215-216": "/images/ntag21x.webp",
+  "ntag424-dna": "/images/ntag424-dna.webp",
+  "nfc-labels-and-cards": "/images/finished-cards.webp",
+  "mifare-desfire-ev3": "/images/contactless-cards.webp",
+  "j3r452-javacard": "/images/javacard.webp",
+  "j3r180-javacard": "/images/javacard.webp",
+  "j2a040-javacard": "/images/javacard.webp",
 };
 
 function toProduct(def: CatalogDef, locale: Locale): CmsProduct {
@@ -898,6 +898,18 @@ export function catalogProducts(locale: Locale, category?: "software" | "hardwar
   return CATALOG.filter((p) => !category || p.category === category).map((p) => toProduct(p, locale));
 }
 
+const retiredIllustrations = new Set([
+  "/images/nfctec-nfc-tags-and-inlays.webp",
+  "/images/nfctec-nfc-manufacturing-applications.webp",
+  "/images/nfctec-desfire-ev2-ev3-products.webp",
+  "/images/nfctec-custom-smart-cards.webp",
+]);
+
+function retiredImage(src: string) {
+  const path = src.replace(/^https?:\/\/(?:www\.)?nfctec\.com/i, "").split(/[?#]/)[0];
+  return retiredIllustrations.has(path);
+}
+
 function overlay(cms: CmsProduct, local: CmsProduct | null): CmsProduct {
   if (!local) return cms;
   const long = (s: string | null | undefined) => (s ?? "").trim().length;
@@ -920,7 +932,8 @@ function overlay(cms: CmsProduct, local: CmsProduct | null): CmsProduct {
     seoDescription: cms.seoDescription || local.seoDescription,
     sortOrder: local.sortOrder,
     icon: cms.icon || local.icon,
-    heroImage: cms.heroImage || local.heroImage,
+    heroImage: cms.heroImage && !retiredImage(cms.heroImage) ? cms.heroImage : local.heroImage,
+    images: cms.images.filter(({ src }) => !retiredImage(src)),
   };
 }
 
