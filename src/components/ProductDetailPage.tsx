@@ -13,6 +13,60 @@ import type { CmsProduct } from "@/lib/cms";
 import { PRODUCT_FAQS } from "@/lib/product-seo";
 import { PostBody } from "@/components/PostBody";
 
+// Contextual links to the affiliated SZLEJUN manufacturing site, not independent endorsements.
+const factoryLinks: Record<string, [string, string, string][]> = {
+  "ntag424-dna": [
+    [
+      "Custom NTAG 424 DNA cards",
+      "定制 NTAG 424 DNA 卡片",
+      "/smart-cards/ntag424-dna-cards/"
+    ],
+    [
+      "On-metal NTAG 424 DNA tags",
+      "抗金属 NTAG 424 DNA 标签",
+      "/nfc-tags/ntag424-dna-on-metal/"
+    ],
+    [
+      "NTAG 424 DNA textile labels",
+      "NTAG 424 DNA 织物标签",
+      "/nfc-tags/ntag424-dna-textile-labels/"
+    ]
+  ],
+  "j3r180-javacard": [
+    [
+      "J3R180 factory ordering specifications",
+      "J3R180 工厂订购规格",
+      "/smart-cards/j3r180/"
+    ]
+  ],
+  "j3r452-javacard": [
+    [
+      "J3R452 factory ordering specifications",
+      "J3R452 工厂订购规格",
+      "/smart-cards/j3r452/"
+    ]
+  ],
+  "nfc-labels-and-cards": [
+    [
+      "SZLEJUN smart card manufacturing",
+      "SZLEJUN 智能卡制造",
+      "/smart-cards/"
+    ],
+    [
+      "SZLEJUN NFC and RFID label manufacturing",
+      "SZLEJUN NFC 与 RFID 标签制造",
+      "/nfc-tags/"
+    ]
+  ],
+  "mifare-desfire-ev3": [
+    [
+      "DESFire card manufacturing specifications",
+      "DESFire 卡片制造规格",
+      "/smart-cards/desfire/"
+    ]
+  ]
+};
+
 function getIcon(name: string): LucideIcon {
   const icons = LucideIcons as unknown as Record<string, LucideIcon>;
   return icons[name] ?? LucideIcons.Boxes;
@@ -83,6 +137,7 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
   const faqs = PRODUCT_FAQS[product.slug]?.[lang === "zh" ? "zh" : "en"] ?? [];
   const isAmazon = primaryCta.url.includes("amazon.com");
   const isHardware = product.category === "hardware";
+  const manufacturingLinks = factoryLinks[product.slug] ?? [];
 
   return (
     <>
@@ -181,6 +236,22 @@ export function ProductDetailPage({ product, locale }: { product: CmsProduct; lo
                 >
                   {t("Request a factory quotation", "获取工厂定制报价")} <ArrowRight size={15} />
                 </Link>
+                {manufacturingLinks.length > 0 && (
+                  <div className="mt-4 border-t border-border pt-3">
+                    <p className="text-xs text-muted-foreground">
+                      {t("Related SZLEJUN factory product specifications (English)", "关联的 SZLEJUN 工厂产品规格（英文）")}
+                    </p>
+                    <ul className="mt-2 space-y-2 text-sm">
+                      {manufacturingLinks.map(([en, zh, path]) => (
+                        <li key={path}>
+                          <a href={`https://www.lejuntech.com${path}`} className="text-primary hover:underline">
+                            {t(en, zh)} <span aria-hidden="true">↗</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
 
